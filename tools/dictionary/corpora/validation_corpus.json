@@ -1,0 +1,61 @@
+{
+  "name": "readonmob-en-validation-heldout-v1",
+  "rights": "Original held-out public-domain-equivalent benchmark prose written for Read on Mob final dictionary validation (disjoint from dev_corpus.json).",
+  "excludedProperNames": [
+    "Rowan",
+    "Isolde",
+    "Carroway",
+    "Dunstan",
+    "Wrenford",
+    "Sablebrook",
+    "Harlow",
+    "Calder",
+    "Thornby",
+    "Pelham",
+    "Evander",
+    "Mirelle"
+  ],
+  "excludedTokens": [],
+  "passages": [
+    {
+      "id": "val-fiction-1",
+      "genre": "fiction",
+      "text": "Morning frost silvered the orchard grass before Rowan unlatched the timber gate and stepped onto the narrow lane. The valley below Wrenford lay wrapped in pale mist, only the slate belfry and the twin chimneys of the tannery rising above the white veil. He carried a canvas satchel packed with beeswax, linen twine, and two borrowed volumes on alpine botany. Yesterday’s argument with his cousin had left a lingering bitterness he could scarcely name, half pride and half regret. As he descended toward the footbridge, a flock of starlings wheeled above the stubble field in tight formation, banking sharply against the amber sky before settling along the hedgerow."
+    },
+    {
+      "id": "val-fiction-2",
+      "genre": "fiction",
+      "text": "Within the vaulted conservatory, humid air carried the sharp fragrance of crushed citrus leaves and damp terracotta. Isolde traced a crack along the glazed tile basin where clear rainwater trickled from a bronze spout. Her grandfather had assembled the glasshouse after returning from distant botanical expeditions, labeling every specimen with crisp copperplate script on cedar stakes. Now several panes were clouded with lichen, and creeping ivy threatened to pry loose the iron mullions. She clipped an overgrown vine with steady shears, determined to salvage what remained before winter gales shattered the fragile roof."
+    },
+    {
+      "id": "val-nonfiction-1",
+      "genre": "nonfiction",
+      "text": "Dry-stone walls endure across upland pastures for centuries without a single trowel of mortar because builders rely on gravity, friction, and disciplined geometry. Each course slopes slightly downward toward the outer face so rainwater drains away rather than pooling inside the core. Heavy foundation slabs anchor the trench below frost depth, while long through-stones span the entire width at regular intervals to bind both faces together. Skilled masons rarely chip stones needlessly; instead they study the natural cleavage of slate or limestone and select pieces that lock snugly against their neighbors. When livestock dislodge a coping stone, repairs require patience and an attentive eye rather than expensive industrial cement."
+    },
+    {
+      "id": "val-nonfiction-2",
+      "genre": "nonfiction",
+      "text": "Acoustic design in chamber halls balances clarity against warmth so listeners hear both crisp articulation and resonant decay. Smooth stone or plaster walls reflect high frequencies briskly, whereas heavy draperies and upholstered seating absorb energy and shorten reverberation. Architects shape ceiling coffers and timber galleries to scatter sound waves evenly across every balcony, preventing harsh echoes or dead pockets near the rear columns. Even small alterations in humidity change how wooden instruments project across a room, which explains why musicians test the hall during afternoon rehearsal before adjusting tempo and dynamics for the evening performance."
+    },
+    {
+      "id": "val-historical-1",
+      "genre": "historical",
+      "text": "In the third year of the drought, the aldermen of Sablebrook issued a solemn proclamation curtailing the wasteful drawing of water from the common conduit. Citizens were enjoined to mend leaky cisterns and refrain from washing carriages in the square under pain of a stiff fine. Certain wealthy householders murmured loudly at this decree, claiming ancient privilege exempted their courtyards from scrutiny; yet the mayor stood resolute, answering that thirst respected neither pedigree nor purse. Thereafter watchmen patrolled the lanes at dawn and dusk, recording every broken valve until autumn tempests replenished the springs."
+    },
+    {
+      "id": "val-historical-2",
+      "genre": "historical",
+      "text": "Methinks few chronicles capture the quiet fortitude of village schoolmasters who taught arithmetic, penmanship, and natural philosophy by tallow candlelight. Their stipends were meager, their slates cracked, and their benches splintered from generations of restless pupils; nonetheless they fostered habits of lucid speech and careful inquiry among children who might otherwise never have opened a book beyond the parish almanac. Whenever an inspector rode from Thornby to examine the scholars, the master greeted him with modest dignity, prouder of a diligent student’s neat sums than of any gilded commendation."
+    },
+    {
+      "id": "val-dialogue-1",
+      "genre": "dialogue",
+      "text": "“Didn’t you notice the crack along the cellar beam?” asked Mirelle, holding the torch closer to the timber. “I hadn’t seen it until you pointed upward,” Evander admitted, brushing cobwebs from his cuff. “We’ve been storing cider casks down here all autumn without checking the joists. That’s reckless, even by my brother’s standards.” Mirelle tapped the wood cautiously with her knuckle. “It’s still sound near the masonry, so the floor won’t collapse overnight. Still, we’d better summon Dunstan from Harlow first thing tomorrow and shore it up properly.”"
+    },
+    {
+      "id": "val-dialogue-2",
+      "genre": "dialogue",
+      "text": "“You’re telling me the courier rode through Pelham in the pouring rain just to deliver a parcel of dried figs?” Carroway exclaimed. “Not merely figs,” Calder replied, unwrapping the oiled cloth with theatrical care. “There’s a brass astrolabe hidden underneath, plus two notebooks in cipher. Don’t ask me who sent them—I’ve no clearer notion than you do. All I know is we shouldn’t leave them lying on the parlor sideboard where any nosy guest could peek inside.”"
+    }
+  ]
+}

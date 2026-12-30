@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark startup and splash palette (background matches ReaderTokens.Dark; avoids a bright launch frame) -->
+    <color name="rom_launch_background">#1C1E21</color>
+</resources>

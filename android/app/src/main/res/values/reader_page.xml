@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TalkBack reads the book and its chapter. The screen shows only the chapter's name. -->
+    <string name="reader_page_title_spoken">%1$s, %2$s</string>
+    <string name="reader_page_more">More</string>
+    <!-- For example "16 min left in the chapter". -->
+    <string name="reader_chapter_minutes">%1$d min</string>
+    <string name="reader_chapter_place_minutes">%1$s, %2$s</string>
+    <string name="reader_saved_chapter_spoken">%1$s, your place, %2$s</string>
+    <plurals name="reader_chapter_spoken_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <!-- A chapter's number and its name, for example "41. Moby Dick". -->
+    <string name="reader_chapter_named">%1$d. %2$s</string>
+    <string name="reader_back_to_place">Back to your place</string>
+    <string name="reader_bookmarks_none">Tap the bookmark on any passage to keep it here.</string>
+    <string name="reader_bookmark_removed">Bookmark removed.</string>
+    <string name="reader_notice_dismiss">Dismiss</string>
+</resources>

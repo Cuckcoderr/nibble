@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_filter">Filter results</string>
+    <string name="search_filter_on">Filter results, on</string>
+    <string name="search_filter_show">Show results</string>
+    <string name="search_running">Searching…</string>
+    <string name="search_more">More in this book</string>
+    <string name="search_define">Define “%1$s”</string>
+    <string name="search_open_page">Open in the Journal</string>
+    <string name="search_journal_page">Journal entry</string>
+    <string name="search_journal_section">Journal, %1$s</string>
+    <plurals name="search_found">
+        <item quantity="one">Found in %1$d book</item>
+        <item quantity="other">Found in %1$d books</item>
+    </plurals>
+    <plurals name="search_found_both">
+        <item quantity="one">Found in %1$d book and the Journal</item>
+        <item quantity="other">Found in %1$d books and the Journal</item>
+    </plurals>
+    <string name="search_found_journal">Found in the Journal</string>
+    <plurals name="search_unreadable">
+        <item quantity="one">Could not search the text of %1$s.</item>
+        <item quantity="other">Could not search the text of these books: %1$s.</item>
+    </plurals>
+</resources>

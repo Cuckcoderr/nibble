@@ -1,0 +1,69 @@
+# Allowlist tracked project files; keep local caches, AVDs, and research dumps out of git.
+/*
+!/.gitignore
+!/.gitattributes
+!/.worktreeinclude
+!/.github/
+!/.editorconfig
+!/CONTRIBUTING.md
+!/LICENSE
+!/README.md
+!/CHANGELOG.md
+!/CODE_OF_CONDUCT.md
+!/NOTICE
+!/SECURITY.md
+!/scripts/
+!/android/
+!/tools/
+/tools/*
+!/tools/dictionary/
+/tools/dictionary/work/
+/tools/dictionary/downloads/
+/tools/dictionary/out/
+__pycache__/
+*.pyc
+
+# Working notes, designs and helper instructions stay local, with docs/, .agents/ and DESIGN.md.
+AGENTS.md
+CLAUDE.md
+/android/docs/
+/.github/ISSUE_TEMPLATE/
+
+# Android build output and machine-local settings.
+/android/**/.gradle/
+/android/**/.kotlin/
+/android/**/.idea/
+/android/**/build/
+/android/**/local.properties
+/android/**/*.iml
+*.apk
+*.aab
+*.apks
+*.idsig
+*.hprof
+/android/**/.cxx/
+/android/**/captures/
+
+# Books, backups and reading data are private.
+*.epub
+*.zip
+*.db
+
+# Logs and files that computers add by themselves.
+*.log
+.DS_Store
+Thumbs.db
+
+# Local signing credentials and other secrets.
+.env
+*.pem
+*.key
+google-services.json
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+
+# Temporary verification artifacts (screenshots, accessibility dumps).
+/scripts/out/

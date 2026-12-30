@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="book_page_back">Back</string>
+    <string name="book_page_chapter">Chapter %1$d of %2$d</string>
+    <string name="book_page_marks">Notes and highlights</string>
+    <string name="book_page_words">Saved words</string>
+    <string name="book_page_journal">Journal entries</string>
+    <string name="book_page_shelf">Shelf</string>
+    <string name="book_page_no_shelf">None yet</string>
+    <string name="book_page_first_read">First finished</string>
+    <string name="book_page_more">More</string>
+    <string name="book_page_open">Open</string>
+    <string name="book_page_closed">Closed</string>
+    <string name="book_page_resume">Resume</string>
+    <string name="book_page_your_place">Your place</string>
+    <string name="book_page_reread">Read it again</string>
+    <string name="book_page_reread_note">This starts the book from the beginning. Your notes and earlier readings stay.</string>
+    <!-- The first part is "Finished once" or "Finished 3 times". -->
+    <string name="book_page_history">%1$s. The first time was %2$s.</string>
+</resources>

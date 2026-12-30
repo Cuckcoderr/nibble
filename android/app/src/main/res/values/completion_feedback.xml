@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="completion_not_yet_guidance">Read most of the book before marking it as finished. Skipping ahead leaves those passages unread.</string>
+</resources>

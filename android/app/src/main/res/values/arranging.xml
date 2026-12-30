@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrange_up">Move up</string>
+    <string name="arrange_down">Move down</string>
+    <!-- For TalkBack: a shelf name, then its position such as "Second of three". -->
+    <string name="arrange_moved">%1$s. %2$s.</string>
+    <string name="arrange_move_book">Move it on the shelf</string>
+    <string name="arrange_move_title">Move this book</string>
+    <plurals name="arrange_books">
+        <item quantity="one">%1$d book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
+</resources>

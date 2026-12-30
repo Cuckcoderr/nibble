@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ReadOnMob" parent="Base.Theme.ReadOnMob">
+        <item name="android:windowLightNavigationBar">@bool/rom_light_system_bars</item>
+    </style>
+</resources>

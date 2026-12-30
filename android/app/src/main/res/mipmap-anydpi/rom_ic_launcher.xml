@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The swallow on its paper for Android 7, as large as the newer icon shows it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M24,8 H84 Q100,8 100,24 V84 Q100,100 84,100 H24 Q8,100 8,84 V24 Q8,8 24,8 Z"
+        android:strokeColor="@color/rom_icon_legacy_border"
+        android:strokeWidth="2">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="@color/rom_icon_paper_end"
+                android:endX="108"
+                android:endY="108"
+                android:startColor="@color/rom_icon_paper_start"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.22"
+        android:scaleY="1.22">
+        <group
+            android:pivotX="50"
+            android:pivotY="55"
+            android:rotation="28"
+            android:scaleX="0.55"
+            android:scaleY="0.55"
+            android:translateX="4"
+            android:translateY="-1">
+            <path
+                android:fillColor="@color/rom_icon_sticker_edge"
+                android:strokeColor="@color/rom_icon_sticker_edge"
+                android:strokeLineJoin="round"
+                android:strokeWidth="9"
+                android:pathData="M50,14 C53,18 56,22 57,28 C70,27 87,35 98,57 C84,48 71,47 60,50 C59,57 58,62 57,67 C61,77 65,87 69,99 C61,90 54,82 50,77 C46,82 39,90 31,99 C35,87 39,77 43,67 C42,62 41,57 40,50 C29,47 16,48 2,57 C13,35 30,27 43,28 C44,22 47,18 50,14 Z" />
+            <path
+                android:fillColor="@color/rom_icon_bird"
+                android:pathData="M50,14 C53,18 56,22 57,28 C70,27 87,35 98,57 C84,48 71,47 60,50 C59,57 58,62 57,67 C61,77 65,87 69,99 C61,90 54,82 50,77 C46,82 39,90 31,99 C35,87 39,77 43,67 C42,62 41,57 40,50 C29,47 16,48 2,57 C13,35 30,27 43,28 C44,22 47,18 50,14 Z" />
+            <path
+                android:fillColor="@color/rom_icon_throat"
+                android:pathData="M46,26 Q50,34 54,26 Q53,20 50,16 Q47,20 46,26 Z" />
+        </group>
+    </group>
+</vector>

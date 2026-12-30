@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_tab_activity">Activity</string>
+    <string name="profile_tab_kept">Kept</string>
+    <string name="profile_loading">Loading activity</string>
+    <string name="profile_refresh_failed">Your records could not be read just now.</string>
+    <string name="profile_retry">Try again</string>
+
+    <!-- Lengths of time. -->
+    <string name="time_hours">%1$s h</string>
+    <string name="time_hours_minutes">%1$d h %2$d min</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_under_a_minute">under a minute</string>
+
+    <string name="activity_none">No reading yet</string>
+    <string name="activity_none_hint">Read a passage at your own pace and today gets its color.</string>
+    <string name="activity_open_books">Open Books</string>
+    <string name="activity_read_in">read in %1$d</string>
+    <string name="activity_in_year">in %1$d</string>
+    <string name="activity_read_in_average">read in %1$d, %2$s a day on\u00A0average</string>
+    <string name="activity_year_before">Year before</string>
+    <string name="activity_year_after">Year after</string>
+    <string name="activity_less">Less</string>
+    <string name="activity_more">More</string>
+    <!-- A day and its time, such as "Today, 22 min". -->
+    <string name="activity_day">%1$s, %2$s</string>
+    <string name="activity_today">Today</string>
+    <string name="activity_day_none">no reading</string>
+    <string name="activity_today_none">no reading yet</string>
+    <string name="activity_show_list">Show the list by month</string>
+    <string name="activity_hide_list">Hide the list by month</string>
+    <!-- For TalkBack: the year, its time and its reading days. -->
+    <string name="activity_map_spoken">Reading days in %1$d. %2$s. %3$s.</string>
+    <plurals name="activity_reading_days">
+        <item quantity="one">%1$d day with reading</item>
+        <item quantity="other">%1$d days with reading</item>
+    </plurals>
+
+    <string name="activity_last_week">Last 7 days</string>
+    <string name="activity_week_more">%1$s more than the\u00A0week\u00A0before.</string>
+    <string name="activity_week_before">The week before was %1$s.</string>
+    <string name="activity_goal_days_one">You met your %1$d min goal on %2$d of 1 day.</string>
+    <string name="activity_goal_days">You met your %1$d min goal on %2$d of %3$d days.</string>
+    <string name="activity_goal_days_changed">You met your daily goal on %1$d of %2$d days.</string>
+
+    <string name="activity_finish">When you could finish</string>
+    <string name="activity_finish_note">If you read only that book, at this week\'s rate.</string>
+
+    <string name="activity_months">Hours each month</string>
+    <string name="activity_month_more">%1$s more than this time last month.</string>
+    <string name="activity_month_before">This time last month you had read %1$s.</string>
+
+    <string name="activity_weekdays">Your reading week</string>
+    <!-- Two weekday names in the plural, such as "Most on Sundays, least on Fridays." -->
+    <string name="activity_weekdays_line">Most on %1$s, least on %2$s.</string>
+    <string-array name="weekdays_plural">
+        <item>Mondays</item>
+        <item>Tuesdays</item>
+        <item>Wednesdays</item>
+        <item>Thursdays</item>
+        <item>Fridays</item>
+        <item>Saturdays</item>
+        <item>Sundays</item>
+    </string-array>
+
+    <string name="activity_books">Time with each book</string>
+    <string name="activity_all_books">All %1$d books</string>
+    <string name="activity_from">from %1$s</string>
+
+    <string name="activity_records">Records and totals</string>
+    <string name="activity_run_now">Days in a row now</string>
+    <string name="activity_longest_run">Most days in a row</string>
+    <string name="activity_longest_day">Longest day</string>
+    <string name="activity_authors">Authors</string>
+    <string name="activity_words">Words read</string>
+    <string name="activity_million">%1$s million</string>
+    <string name="activity_speed">Reading speed now</string>
+    <string name="activity_words_a_minute">%1$d words a minute</string>
+</resources>

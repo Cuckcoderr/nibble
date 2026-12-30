@@ -1,0 +1,10 @@
+// Builds the same app under another identity, "Nibble Test A" or "B", so it can stand beside the owner's app on a real phone and never
+// touches its data. scripts/build.sh NAME copy uses it. The app's own build files stay as they are.
+allprojects { project ->
+    project.plugins.withId('com.android.application') {
+        def android = project.extensions.getByName('android')
+        android.defaultConfig.applicationIdSuffix = '.speedtest.' + System.getenv('TEST_COPY_SIDE')
+        def words = new File(System.getenv('TEST_COPY_WORDS') + '/' + System.getenv('TEST_COPY_SIDE'))
+        ['debug', 'release'].each { android.sourceSets.getByName(it).res.srcDir(words) }
+    }
+}

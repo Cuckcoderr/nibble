@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_empty_new_book">+ New book</string>
+    <string name="journal_new_book">+ New journal</string>
+    <string name="journal_dress_cover">Change cover</string>
+    <string name="journal_open_book">Open %1$s</string>
+    <string name="journal_first_title">Start a journal</string>
+    <string name="journal_first_body">Keep journal entries and passages from your books in one place, on this phone.</string>
+    <string name="journal_since">%1$s since\n%2$s</string>
+    <string name="journal_add_from_notes">Add from Notes</string>
+    <string name="journal_pick_note_title">Add from Notes</string>
+    <string name="journal_pick_note_empty">You have no notes yet.</string>
+    <string name="journal_remove_passage">Remove passage</string>
+    <string name="journal_change_book">Choose a journal</string>
+    <string name="journal_untitled_entry">Untitled entry</string>
+    <string name="journal_entry_position_short">%1$d of %2$d</string>
+    <plurals name="journal_delete_count_only">
+        <item quantity="one">It has %1$d entry. The entry will be deleted too.</item>
+        <item quantity="other">It has %1$d entries. The entries will be deleted too.</item>
+    </plurals>
+    <string name="journal_move_entries_to">Move to %1$s</string>
+    <string name="journal_delete_only">Delete journal and entries</string>
+    <string name="journal_delete_empty_book">It has no entries.</string>
+    <string name="diary_delete_entry">Delete entry</string>
+    <string name="diary_delete_draft">Delete draft</string>
+    <string name="diary_entry_deleted">Entry deleted.</string>
+    <string name="diary_draft_deleted">Draft deleted.</string>
+    <string name="journal_close_editor">Close</string>
+    <string name="journal_add">New journal</string>
+    <string name="journal_shut">Close the journal</string>
+</resources>

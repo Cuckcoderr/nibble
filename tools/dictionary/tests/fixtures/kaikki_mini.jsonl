@@ -1,0 +1,37 @@
+{"word":"bank","lang_code":"en","pos":"noun","etymology_number":1,"etymology_text":"From Middle English banke, from Old Norse bakki.","sounds":[{"ipa":"/bæŋk/","tags":["UK","US"]}],"forms":[{"form":"banks","tags":["plural"]}],"senses":[{"id":"bank-n-1","glosses":["An edge of a river, lake, or other watercourse."],"examples":[{"text":"They sat on the grassy bank watching the boats.","type":"example"},{"text":"Down by the bank of the Thames in 1892.","type":"quotation","ref":"Example 1892 Novel, p. 12"}],"synonyms":[{"word":"shore"},{"word":"embankment"}]}]}
+{"word":"bank","lang_code":"en","pos":"noun","etymology_number":2,"etymology_text":"From Middle French banque, from Italian banco.","sounds":[{"ipa":"/bæŋk/","tags":["US"]}],"senses":[{"id":"bank-n-2","glosses":["An institution where one can place and borrow money and take care of financial affairs."],"tags":["finance","countable"],"examples":[{"text":"She visited the bank before noon.","type":"example"}]}]}
+{"word":"bank","lang_code":"en","pos":"verb","etymology_number":2,"sounds":[{"ipa":"/bæŋk/"}],"forms":[{"form":"banked","tags":["past","participle"]},{"form":"banking","tags":["present","participle"]}],"senses":[{"id":"bank-v-1","glosses":["To tilt an aircraft or vehicle to one side when turning."]},{"id":"bank-v-2","glosses":["To deposit money in a financial institution."]}]}
+{"word":"go","lang_code":"en","pos":"verb","sounds":[{"ipa":"/ɡoʊ/","tags":["US"]},{"ipa":"/ɡəʊ/","tags":["UK"]}],"forms":[{"form":"goes","tags":["third-person","singular"]},{"form":"went","tags":["past"]},{"form":"gone","tags":["participle","past"]},{"form":"going","tags":["participle","present"]}],"senses":[{"id":"go-v-1","glosses":["To move from one place to another; to travel."],"examples":[{"text":"We go to the library every Saturday.","type":"example"}]},{"id":"go-v-2","glosses":["To function or operate properly."],"tags":["informal"]}]}
+{"word":"gan","lang_code":"en","pos":"verb","sounds":[{"ipa":"/ɡæn/"}],"forms":[{"form":"went","tags":["past"]}],"senses":[{"id":"gan-v-1","glosses":["To go."],"tags":["archaic"]}]}
+{"word":"went","lang_code":"en","pos":"verb","senses":[{"glosses":["simple past of go"],"tags":["form-of","past"],"form_of":[{"word":"go"}]}]}
+{"word":"see","lang_code":"en","pos":"verb","sounds":[{"ipa":"/siː/"}],"senses":[{"id":"see-v-1","glosses":["To perceive or detect someone or something with the eyes."]}]}
+{"word":"saw","lang_code":"en","pos":"noun","sounds":[{"ipa":"/sɔː/"}],"senses":[{"id":"saw-n-1","glosses":["A tool with a toothed blade used for cutting wood or metal."]}]}
+{"word":"saw","lang_code":"en","pos":"verb","senses":[{"glosses":["simple past of see"],"tags":["form-of","past"],"form_of":[{"word":"see"}]},{"id":"saw-v-1","glosses":["To cut something using a toothed blade."]}]}
+{"word":"well-being","lang_code":"en","pos":"noun","sounds":[{"ipa":"/ˌwɛlˈbiːɪŋ/"}],"senses":[{"id":"wb-1","glosses":["A state of health, happiness, and prosperity."]}]}
+{"word":"don't","lang_code":"en","pos":"contraction","sounds":[{"ipa":"/doʊnt/","tags":["US"]}],"senses":[{"id":"dont-1","glosses":["Contraction of do not."],"tags":["informal"]}]}
+{"word":"wasn't","lang_code":"en","pos":"verb","sounds":[{"ipa":"/ˈwʌzənt/"}],"senses":[{"id":"wasnt-1","glosses":["Contraction of was + not."],"tags":["alt-of","auxiliary","contraction"],"alt_of":[{"word":"was","extra":"+ not"}]}]}
+{"word":"careful","lang_code":"en","pos":"adj","sounds":[{"ipa":"/ˈkɛərfəl/"}],"senses":[{"id":"careful-1","glosses":["Taking care; attentive to potential danger."]},{"id":"careful-2","glosses":["Full of grief."],"tags":["obsolete"]}]}
+{"word":"obsoletum","lang_code":"en","pos":"noun","senses":[{"id":"obs-1","glosses":["An obsolete stub entry."],"tags":["obsolete"]}]}
+{"word":"naïve","lang_code":"en","pos":"adj","sounds":[{"ipa":"/naɪˈiːv/"}],"senses":[{"id":"naive-1","glosses":["Lacking worldly experience, wisdom, or judgement."]}]}
+{"word":"in spite of","lang_code":"en","pos":"prep","senses":[{"id":"iso-1","glosses":["Without being affected by; regardless of; despite."]}]}
+{"word":"forsooth","lang_code":"en","pos":"adv","senses":[{"id":"forsooth-1","glosses":["Indeed; in truth."],"tags":["archaic"]}]}
+{"word":"bloody","lang_code":"en","pos":"adj","senses":[{"id":"bloody-1","glosses":["Covered in blood."]},{"id":"bloody-2","glosses":["Used as an intensifier expressing anger or frustration."],"tags":["UK","vulgar","informal"]}]}
+{"word":"London","lang_code":"en","pos":"name","sounds":[{"ipa":"/ˈlʌndən/","tags":["UK"]}],"senses":[{"id":"london-1","glosses":["The capital city of the United Kingdom."]}]}
+{"word":"color","lang_code":"en","pos":"noun","sounds":[{"ipa":"/ˈkʌlər/","tags":["US"]}],"senses":[{"id":"color-1","glosses":["The visual perceptual property derived from the spectrum of light."]}]}
+{"word":"colour","lang_code":"en","pos":"noun","senses":[{"glosses":["UK standard spelling of color."],"tags":["alt-of","UK"],"alt_of":[{"word":"color"}]}]}
+{"word":"hop1","lang_code":"en","redirect":"hop2"}
+{"word":"hop2","lang_code":"en","redirect":"color"}
+{"word":"deep1","lang_code":"en","redirect":"deep2"}
+{"word":"deep2","lang_code":"en","redirect":"deep3"}
+{"word":"deep3","lang_code":"en","redirect":"deep4"}
+{"word":"deep4","lang_code":"en","redirect":"deep5"}
+{"word":"deep5","lang_code":"en","redirect":"color"}
+{"word":"ping","lang_code":"en","redirect":"pong"}
+{"word":"pong","lang_code":"en","redirect":"ping"}
+{"word":"selfloop","lang_code":"en","redirect":"selfloop"}
+{"word":"ghost","lang_code":"en","redirect":"nonexistent_target"}
+{"word":"markup_only","lang_code":"en","pos":"noun","senses":[{"glosses":["{{label|en|rare}}   "]}]}
+{"word":"bonjour","lang_code":"fr","pos":"intj","senses":[{"glosses":["hello; good morning"]}]}
+{"word":"banque","lang_code":"fr","pos":"noun","senses":[{"glosses":["bank"]}]}
+[1, 2, 3]
+{bad json line

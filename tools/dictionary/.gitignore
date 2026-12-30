@@ -1,0 +1,25 @@
+# Keep source dumps, downloads, and transient build outputs out of Git.
+downloads/
+work/
+out/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.jsonl
+*.jsonl.gz
+*.jsonl.zst
+*.xml
+*.xml.gz
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.tmp
+*.zip
+*.tar
+*.tar.gz
+
+# Keep tiny deterministic unit-test fixtures tracked.
+!tests/fixtures/**

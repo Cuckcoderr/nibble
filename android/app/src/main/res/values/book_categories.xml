@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="highlight_marker_teal">Teal</string>
+    <string name="highlight_marker_peach">Peach</string>
+    <string name="highlight_marker_stone">Stone</string>
+    <string name="restore_preview_conflict_categories">Categories with a different name or color: %1$d</string>
+    <string name="category_edit">Edit categories</string>
+    <string name="category_in_book">Categories in %1$s</string>
+    <string name="category_usual">Names for new books</string>
+    <string name="category_rename">Rename</string>
+    <string name="category_rename_named">Rename %1$s</string>
+    <string name="category_delete_named">Delete %1$s</string>
+    <string name="category_add">Add a category</string>
+    <string name="category_full">Eight is the most a book can have.</string>
+    <string name="category_move_marks">Where should everything in %1$s go?</string>
+    <string name="category_deleted">Category deleted.</string>
+    <string name="category_name_empty">Type a name first.</string>
+    <string name="category_name_long">A name can have up to 24 characters.</string>
+    <string name="category_name_taken">This list already has that name.</string>
+    <string name="category_missing">This category is gone.</string>
+</resources>

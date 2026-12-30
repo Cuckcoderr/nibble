@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kept_saved_words">Saved words</string>
+    <string name="kept_goals">Goals</string>
+    <string name="kept_empty">What you mark, finish and save will be here.</string>
+    <!-- The date of a mark, such as "2 June". -->
+    <string name="kept_marked">You marked this on %1$s</string>
+    <string name="kept_books">Books you finished</string>
+    <string name="kept_all_books">All %1$s books</string>
+    <string name="kept_to_come">Saved words still to come in %1$s</string>
+    <string name="finished_open">What you kept from it</string>
+    <!-- The first and the last day of a reading, such as "5 May to 22 June". -->
+    <string name="finished_dates">%1$s to %2$s</string>
+    <string name="finished_time">%1$s of reading</string>
+    <string name="finished_marks">Notes and highlights</string>
+    <string name="finished_words">Saved words</string>
+    <string name="finished_journal">Journal entries</string>
+    <string name="finished_many">Finished %1$d times</string>
+    <string name="finished_first">First finished %1$s</string>
+    <string name="finished_open_entry">Open entry</string>
+    <string name="finished_entry_title">Journal entry</string>
+</resources>

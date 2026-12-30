@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page for a journal's cover, which has only a name and a color. -->
+    <string name="journal_name">Name</string>
+    <string name="journal_color">Color</string>
+    <!-- Read aloud by TalkBack -->
+    <string name="color_wheel">Color wheel</string>
+    <string name="color_light">Lightness</string>
+    <string name="color_stronger">Stronger color</string>
+    <string name="color_paler">Paler color</string>
+    <string-array name="color_names">
+        <item>Gray</item>
+        <item>Red</item>
+        <item>Orange</item>
+        <item>Yellow</item>
+        <item>Green</item>
+        <item>Turquoise</item>
+        <item>Blue</item>
+        <item>Purple</item>
+        <item>Pink</item>
+    </string-array>
+</resources>

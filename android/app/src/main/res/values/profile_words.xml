@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="words_saved">
+        <item quantity="one">%1$d saved word</item>
+        <item quantity="other">%1$d saved words</item>
+    </plurals>
+    <string name="words_find">Find</string>
+    <string name="words_find_field">Find a saved word</string>
+    <string name="words_find_close">Show all words</string>
+    <!-- While Find is open: how many of the saved words match. -->
+    <string name="words_found">%1$d of %2$d</string>
+    <string name="words_bigger">The bigger the word, the more often you have met it.</string>
+    <string name="words_counting">Counting how often you have met each word</string>
+    <string name="words_none">Look up a word while you read and save its meaning. It will be here.</string>
+    <string name="words_no_match">No saved word has these letters.</string>
+    <plurals name="words_met_books">
+        <item quantity="one">Met %1$d time in %2$d books</item>
+        <item quantity="other">Met %1$d times in %2$d books</item>
+    </plurals>
+    <string name="words_met_one">Met in %1$s</string>
+    <string name="words_from_search">Saved from Search</string>
+    <!-- Short, for an open word. The name is the current book. -->
+    <string name="words_ahead_end">Once more before %1$s ends</string>
+    <string name="words_ahead_once">Once more in %1$s</string>
+    <string name="words_ahead_twice">Twice more in %1$s</string>
+    <string name="words_ahead_times">%1$d more times in %2$s</string>
+    <string name="words_open_page">Open the page for this word</string>
+    <string name="words_close">Close this word</string>
+    <string name="words_open">Show its meaning</string>
+
+    <string name="word_where">Where you have read it</string>
+    <string name="word_ahead">Still ahead</string>
+    <string name="word_ahead_end">Once more, near the end of %1$s.</string>
+    <string name="word_open_sentence">Open this place in the book</string>
+    <string name="word_no_text">The text of this book could not be read.</string>
+    <string name="word_said">Said %1$s</string>
+    <string name="word_other_meanings">More about this word</string>
+    <string name="word_delete">Delete word</string>
+    <string name="word_deleted">Word deleted.</string>
+    <string name="word_undo">Undo</string>
+    <!-- Only for TalkBack, on the page of a word or a finished book. -->
+    <string name="profile_page_before">Previous</string>
+    <string name="profile_page_after">Next</string>
+</resources>

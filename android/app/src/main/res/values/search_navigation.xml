@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_error_message">Couldn’t finish searching right now.</string>
+    <string name="search_retry">Try again</string>
+    <string name="search_missing_book_result">That book passage is no longer available. Your other search results are still here.</string>
+    <string name="search_missing_note_result">The note you opened was removed. Your other search results are still here.</string>
+    <string name="search_missing_journal_result">The journal entry you opened was removed. Your other search results are still here.</string>
+    <string name="notes_missing_focused_note">That note is no longer available. Your remaining notes are still here.</string>
+    <string name="journal_missing_focused_entry">That journal entry is no longer available. Your remaining entries are still here.</string>
+    <string name="search_matched_entry">Matched entry</string>
+</resources>

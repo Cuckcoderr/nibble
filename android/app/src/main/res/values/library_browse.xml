@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_saved_place_loading">Loading your saved place…</string>
+    <string name="library_open_book_action">Open book</string>
+    <string name="library_state_saved_place_shown">%1$s, saved place shown</string>
+    <string name="library_state_expanded">Expanded</string>
+    <string name="library_state_collapsed">Collapsed</string>
+</resources>

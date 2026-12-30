@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_up_save">Save</string>
+    <string name="look_up_send">Send</string>
+    <string name="look_up_tap_or_type">Tap a word in the passage, or type one</string>
+    <string name="look_up_origin">Where the word comes from</string>
+    <string name="look_up_saved_words">See saved words</string>
+    <string name="look_up_open">Open</string>
+    <string name="look_up_closed">Closed</string>
+    <!-- "Three older meanings". The number comes from look_up_numbers. -->
+    <plurals name="look_up_older">
+        <item quantity="one">%1$s older meaning</item>
+        <item quantity="other">%1$s older meanings</item>
+    </plurals>
+    <string-array name="look_up_numbers">
+        <item>One</item>
+        <item>Two</item>
+        <item>Three</item>
+        <item>Four</item>
+        <item>Five</item>
+        <item>Six</item>
+        <item>Seven</item>
+        <item>Eight</item>
+        <item>Nine</item>
+    </string-array>
+    <!-- "Ask AI in another app". The first part is lookup_ask_ai and stands out. -->
+    <string name="look_up_ask_ai_row">%1$s in another app</string>
+    <string name="look_up_only_words">Only these words are sent. The rest of the book stays on this phone.</string>
+    <string name="look_up_goes_to">They go to %1$s.</string>
+    <string name="look_up_choose_app">Choose an app.</string>
+    <string name="look_up_other_app">Choose another app</string>
+</resources>

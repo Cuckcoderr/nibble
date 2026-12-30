@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "editionId": "en-wiktionary-compact-2026-10-01",
+  "displayName": "English (Wiktionary Compact)",
+  "language": "en",
+  "languageName": "English",
+  "source": {
+    "name": "Kaikki English-language Wiktionary Extract",
+    "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
+    "dumpDate": "2026-10-01",
+    "extractedDate": "2026-10-30",
+    "extractor": "wiktextract",
+    "extractorVersion": "wiktextract@19f9a30 / wikitextprocessor@6f96ddf",
+    "sourceSha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+    "sourceSizeBytes": 534186395,
+    "filteringRules": [
+      "Filter to lang_code == 'en' (English entries only).",
+      "Profile 'compact': mobile-bundled reading edition retaining all closed-class words and contractions, high-signal single-word open-class lemmas (IPA pronunciation, >=2 senses, or editor examples), concise 2-3 word idioms/phrases, and major proper nouns, plus resolved inflection/redirect links.",
+      "Enforce bounded streaming line limit (2097152 bytes per JSONL line).",
+      "Resolve page redirects and form-of/alt-of chains with max depth 4 and explicit cycle detection; preserve contraction glosses intact; emit redirects only when terminating at a sense-bearing entry.",
+      "Strip wiki templates, links, and HTML tags; reject markup-only or empty glosses.",
+      "Exclude third-party quotations and untyped examples (require type=='example' with no bibliographic ref/author/title/isbn/url fields); keep only concise editor-written usage examples.",
+      "Cap senses at 8 per entry and normalize lookup keys (NFC, lowercase, straight apostrophes/hyphens, diacritic folding)."
+    ]
+  },
+  "license": {
+    "spdx": "CC-BY-SA-4.0",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "shareAlike": true,
+    "noticesFile": "CREDITS.md",
+    "licenseFile": "LICENSE.txt",
+    "summary": "Adapted Wiktionary text licensed under CC BY-SA 4.0. Keep attribution, change summary, entry source references, and share-alike license notice offline with the edition."
+  },
+  "attribution": {
+    "requiredNotice": "Adapted from English Wiktionary (CC BY-SA 4.0) via Kaikki.org / Wiktextract. Original entries by Wiktionary contributors; adapted edition distributed under CC BY-SA 4.0.",
+    "contributors": "English Wiktionary contributors (https://en.wiktionary.org/wiki/Wiktionary:Copyrights)",
+    "extractorCredit": "Kaikki.org / Wiktextract by Tatu Ylonen (https://github.com/tatuylonen/wiktextract)",
+    "citation": "Tatu Ylonen (2022). Wiktextract: Wiktionary as Machine-Readable Structured Data. LREC 2022, pp. 1317-1325. https://kaikki.org/dictionary/"
+  },
+  "storage": {
+    "schemaVersion": 1,
+    "sqliteFile": "en-wiktionary-compact-2026-10-01.sqlite",
+    "uncompressedSizeBytes": 126337024,
+    "uncompressedSha256": "7008c2754cf2a770e472a16718ec54e212240dbb90aaa614ad06329395a456a9",
+    "pageSize": 4096,
+    "compression": "gzip",
+    "compressedSizeBytes": 44545785,
+    "compressedSha256": "07c43d6278fd040ebbb1a2c3887fe5d02f04eeefbcfaf6f3d92099a27b82ddcf",
+    "chunks": [
+      {
+        "file": "en-wiktionary-compact-2026-10-01.sqlite.gz.part00",
+        "sizeBytes": 18874368,
+        "sha256": "00387c41087d660ddf8beef16e970338277cbec7189c91ee32eec9159ed18c93"
+      },
+      {
+        "file": "en-wiktionary-compact-2026-10-01.sqlite.gz.part01",
+        "sizeBytes": 18874368,
+        "sha256": "17bb49633681561c946436a13cace9fc9f915b29922c0ded6cfed27ba96a44b1"
+      },
+      {
+        "file": "en-wiktionary-compact-2026-10-01.sqlite.gz.part02",
+        "sizeBytes": 6797049,
+        "sha256": "1c8c84bfd6fee6912bd1c19e8ba4662ec237e053d0556ef7284f231830dc1ce6"
+      }
+    ]
+  },
+  "counts": {
+    "inputRecords": 1499161,
+    "entries": 172049,
+    "senses": 366671,
+    "lookupKeys": 546116,
+    "pronunciations": 194189,
+    "examples": 76951,
+    "relations": 35680,
+    "forms": 258903,
+    "resolvedRedirects": 286882,
+    "excludedQuotations": 568427,
+    "rejectedTotal": 1077541,
+    "rejectedByReason": {
+      "filtered_by_compact_policy": 638724,
+      "markup_only_gloss": 7,
+      "missing_headword": 687,
+      "missing_or_unsupported_pos": 8,
+      "no_usable_senses": 1192,
+      "redirect_cycle": 11831,
+      "redirect_dangling": 425090,
+      "redirect_depth_exceeded": 2
+    }
+  },
+  "build": {
+    "toolVersion": "1.0.0",
+    "builtDeterministically": true,
+    "maxLineBytes": 2097152,
+    "maxRedirectDepth": 4,
+    "excludedQuotationExamples": true
+  }
+}

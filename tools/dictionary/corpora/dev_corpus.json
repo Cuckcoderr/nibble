@@ -1,0 +1,61 @@
+{
+  "name": "readonmob-en-dev-v1",
+  "rights": "Original public-domain-equivalent benchmark prose written for Read on Mob dictionary evaluation (no third-party copyrighted text).",
+  "excludedProperNames": [
+    "Alderwick",
+    "Bramwell",
+    "Maren",
+    "Tamsin",
+    "Oakhaven",
+    "Kestrelton",
+    "Verrall",
+    "Garrick",
+    "Fenwick",
+    "Halcyon",
+    "Northmere",
+    "Lindenhall"
+  ],
+  "excludedTokens": [],
+  "passages": [
+    {
+      "id": "dev-fiction-1",
+      "genre": "fiction",
+      "text": "At dusk the lantern along the harbor wall threw a narrow glimmer across the wet cobbles. Maren stood by the iron railing, watching the tide retreat beneath the pilings while distant bells tolled from the upper town of Alderwick. She had walked three miles since afternoon in spite of the cold wind, carrying a folded chart inside her woolen coat. Nothing about the quiet quay suggested haste, yet she felt an unmistakable urgency tugging at her sleeve. Beside the weathered boathouse, an old carpenter bent over a plank with a rusted saw, humming a slow melody that vanished whenever the gulls cried overhead. He paused, squinted into the mist, and lifted his cap with unhurried courtesy. Every autumn brought strangers seeking passage toward the northern islands, though few lingered once the winter squalls began to rattle the shutters."
+    },
+    {
+      "id": "dev-fiction-2",
+      "genre": "fiction",
+      "text": "Inside the narrow kitchen, embers settled softly into pale ash while rain drummed against the leaded panes. Bramwell placed the brass kettle on the hearth and set two chipped mugs upon the oak table. His fingers, stiff from hours of mending nets, moved with surprising deftness as he measured dried leaves into the pot. For years he had guarded his solitude with quiet stubbornness, preferring the company of salt air and ledger books to the noisy chatter of the tavern. Yet tonight a wistful nostalgia softened his usually austere expression. A single letter lay unopened beside the candlestick, its wax seal cracked at one corner. Whatever news waited inside would alter the careful equilibrium he had built since leaving Oakhaven."
+    },
+    {
+      "id": "dev-nonfiction-1",
+      "genre": "nonfiction",
+      "text": "Early movable metal type transformed how readers encountered long arguments and practical manuals. Before punchcutters perfected durable lead alloys, scribes copied each manuscript by hand, introducing subtle variations in spelling, punctuation, and margin commentary. Once wooden hand presses spread across European workshops, printers standardized page layouts, running headers, and numbered gatherings so binders could assemble complete volumes reliably. Paper mills expanded along fast rivers because rag pulp required steady water power and clean rinsing troughs. Although hand-set composition remained arduous work, a small crew could produce hundreds of legible sheets before sunset. Scholars gradually shifted from memorizing rare codices to comparing multiple editions side by side, checking citations and correcting errors across successive printings."
+    },
+    {
+      "id": "dev-nonfiction-2",
+      "genre": "nonfiction",
+      "text": "Coastal navigation depended on careful observation long before precision chronometers became affordable aboard merchant vessels. Mariners combined depth soundings from a weighted lead line with compass bearings, tidal tables, and coastal profiles sketched in ink. When fog obscured familiar headlands, the texture of sand, shell, or clay clinging to tallow at the bottom of the lead offered vital clues about position. Harbors built stone breakwaters and tall lighthouses to guide returning ships past submerged reefs and shifting shoals. Even modest improvements in chart accuracy saved crews from shipwreck, reduced insurance costs, and strengthened the well-being of maritime communities whose livelihoods depended on dependable seasonal voyages."
+    },
+    {
+      "id": "dev-historical-1",
+      "genre": "historical",
+      "text": "Hitherto the council of Lindenhall had governed its parish affairs with frugal restraint, neither levying excessive tolls upon travelers nor neglecting the upkeep of stone bridges. Nevertheless, when the severe frost of winter burst the millrace and halted the grinding of grain, the magistrates convened forthwith in the timbered hall. The elder clerk rose from his bench and spoke with grave candor, declaring that unless repairs commenced ere the spring thaw arrived, the meadow below the weir would suffer ruinous flooding. Several merchants protested that the treasury scarce held sufficient coin for masonry, whilst the farmers beseeched the assembly to weigh present expense against future famine. Betwixt caution and necessity, the steward proposed a modest subscription repaid from autumn harvest dues."
+    },
+    {
+      "id": "dev-historical-2",
+      "genre": "historical",
+      "text": "Forsooth, no traveler who journeyed thither along the chalk ridge could fail to remark upon the stark grandeur of the ruined abbey. Its roofless nave stood open to cloud and starlight, yet the carved arches preserved a serene proportion that shamed many newer edifices. Antiquarians arrived with sketchbooks and calipers, measuring plinths and copying faded Latin inscriptions before frost split the limestone further. Though some villagers held superstitious dread of the vaults after twilight, the local apothecary gathered wild thyme and fennel among the fallen masonry without fear, remarking that history left quieter ghosts than living folly."
+    },
+    {
+      "id": "dev-dialogue-1",
+      "genre": "dialogue",
+      "text": "“You don’t truly believe the ferryman forgot the lantern, do you?” asked Tamsin, leaning across the café table. “I wouldn’t put it past him,” Garrick replied with a dry laugh. “He’s been distracted ever since his nephew bought that battered skiff from Kestrelton. Still, we shouldn’t jump to naïve conclusions before we’ve checked the pier.” She stirred her cup slowly, watching steam curl beneath the awning. “If we can’t cross tonight, we’ll miss the morning auction, and I’ve spent three weeks preparing the inventory. Isn’t there another boatman who’d take us for double fare?” Garrick shook his head. “Not while this swell is running. By and large, patience costs less than a soaked crate of books.”"
+    },
+    {
+      "id": "dev-dialogue-2",
+      "genre": "dialogue",
+      "text": "“Where did you put the spare compass?” Verrall called from the doorway. “I saw it beside your boots ten minutes ago, so it can’t have gone far,” Fenwick answered without looking up from his map. “Honestly, you’d misplace your own shadow if it weren’t stitched to your heels.” Verrall found the brass case tucked beneath a wool scarf and held it aloft in triumph. “There—what did I tell you? You’re far too quick to scold. Come on, let’s get moving before the fog rolls off Northmere and hides the trail altogether.”"
+    }
+  ]
+}

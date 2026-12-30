@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LexicalResource>
+  <Lexicon id="oewn" label="Open English Wordnet" language="en" version="2026">
+    <LexicalEntry id="oewn-bank-n">
+      <Lemma writtenForm="bank" partOfSpeech="n">
+        <Pronunciation variety="US">bæŋk</Pronunciation>
+      </Lemma>
+      <Form writtenForm="banks"/>
+      <Sense id="oewn-bank-n-1" synset="oewn-0001-n"/>
+      <Sense id="oewn-bank-n-2" synset="oewn-0002-n"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-shore-n">
+      <Lemma writtenForm="shore" partOfSpeech="n"/>
+      <Sense id="oewn-shore-n-1" synset="oewn-0001-n"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-go-v">
+      <Lemma writtenForm="go" partOfSpeech="v">
+        <Pronunciation variety="US">ɡoʊ</Pronunciation>
+        <Pronunciation variety="GB">ɡəʊ</Pronunciation>
+      </Lemma>
+      <Form writtenForm="went"/>
+      <Form writtenForm="gone"/>
+      <Sense id="oewn-go-v-1" synset="oewn-0003-v"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-well-being-n">
+      <Lemma writtenForm="well-being" partOfSpeech="n"/>
+      <Sense id="oewn-wb-n-1" synset="oewn-0004-n"/>
+    </LexicalEntry>
+    <Synset id="oewn-0001-n" partOfSpeech="n" members="oewn-bank-n-1 oewn-shore-n-1">
+      <Definition>sloping land beside a body of water</Definition>
+      <Example>they pulled the canoe up on the bank</Example>
+    </Synset>
+    <Synset id="oewn-0002-n" partOfSpeech="n" members="oewn-bank-n-2">
+      <Definition>a financial institution that accepts deposits and channels the money into lending activities</Definition>
+    </Synset>
+    <Synset id="oewn-0003-v" partOfSpeech="v" members="oewn-go-v-1">
+      <Definition>change location; move, travel, or proceed</Definition>
+      <Example>How fast does your new car go?</Example>
+    </Synset>
+    <Synset id="oewn-0004-n" partOfSpeech="n" members="oewn-wb-n-1">
+      <Definition>a contented state of being happy and healthy and prosperous</Definition>
+    </Synset>
+  </Lexicon>
+</LexicalResource>

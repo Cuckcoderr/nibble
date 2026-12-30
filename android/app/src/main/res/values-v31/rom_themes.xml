@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 31+ system splash screen: native mark on matching light or dark background with zero custom delay -->
+    <style name="Theme.ReadOnMob.Launch" parent="Theme.ReadOnMob">
+        <item name="android:windowBackground">@color/rom_launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/rom_launch_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/rom_splash_icon</item>
+    </style>
+</resources>

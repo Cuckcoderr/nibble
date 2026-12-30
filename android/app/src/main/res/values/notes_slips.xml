@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slip_actions">More actions</string>
+    <string name="slip_edit_note">Edit note</string>
+    <string name="slip_write_note">Add note</string>
+    <string name="slip_quote_picture">Quote picture</string>
+    <string name="slip_show_in_notes">Show in Notes</string>
+    <string name="slip_delete_note">Delete note</string>
+    <string name="slip_remove_highlight">Delete highlight</string>
+    <string name="slip_highlight_removed">Highlight removed.</string>
+    <string name="slip_undo_failed">Couldn’t undo because something changed since.</string>
+    <string name="slip_book_file_missing">The book’s file is not on this phone.</string>
+    <string name="slip_star">Add a star</string>
+    <string name="slip_unstar">Remove the star</string>
+    <plurals name="notes_in_book">
+        <item quantity="one">%1$d note or highlight</item>
+        <item quantity="other">%1$d notes and highlights</item>
+    </plurals>
+    <string name="notes_none">Hold a word in a book to mark it or write a note.</string>
+    <string name="notes_none_starred">Notes you star appear here.</string>
+    <string name="notes_none_marked">Passages you mark appear here.</string>
+    <string name="notes_none_in_category">Nothing here has that category.</string>
+    <string name="notes_none_match">Nothing here matches.</string>
+    <string name="notes_filter">Filter notes</string>
+    <string name="notes_filter_on">Filter notes, on</string>
+    <string name="notes_filter_choose">Choose a book</string>
+    <string name="notes_filter_clear">Clear</string>
+    <string name="notes_filter_quotes_only">Quotes only</string>
+    <string name="notes_filter_show">Show %1$d</string>
+    <string name="notes_filter_in">in %1$s</string>
+    <string name="notes_filter_only_book">In %1$s</string>
+    <string name="slip_draft">Draft</string>
+</resources>

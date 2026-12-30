@@ -1,0 +1,9 @@
+# Local machine-only files copied automatically into new parallel Git worktrees.
+android/local.properties
+AGENTS.md
+CLAUDE.md
+DESIGN.md
+docs/
+android/docs/
+.agents/
+.github/ISSUE_TEMPLATE/

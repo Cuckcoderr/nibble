@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TalkBack reads these in place of the color square and the word Category. -->
+    <string name="note_category_named">Category, %1$s</string>
+    <string name="note_category_none">Category, none chosen</string>
+    <string name="note_starred">Starred</string>
+    <string name="note_done">Done</string>
+    <string name="note_keep_words">Keep these words with the note</string>
+    <string name="note_edit_words">Edit the copied words</string>
+    <string name="note_quoted">Marked as quote</string>
+    <string name="note_mark_quote">Mark as quote</string>
+    <string name="note_changed_elsewhere">This note changed after you opened it.</string>
+    <string name="note_take_latest">Show the newer one</string>
+    <string name="note_keep_mine">Save this one</string>
+    <string name="note_not_saved">The note could not be saved. Your words are still here.</string>
+    <string name="note_try_again">Try again</string>
+    <string name="note_draft_not_saved">The draft could not be saved. Your words are still here.</string>
+</resources>

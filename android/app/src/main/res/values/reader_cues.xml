@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_nav_tip_title">Reading controls</string>
+    <string name="reader_nav_tip_right">Tap the lower right for the next passage and the upper right for the one before.</string>
+    <string name="reader_nav_tip_left">Tap the lower left for the next passage and the upper left for the one before.</string>
+    <string name="reader_nav_tip_words">Hold a word to mark it, write a note, look it up or copy it.</string>
+    <string name="reader_nav_tip_done">Got it</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_shelf_move_up">Move shelf up</string>
+    <string name="library_shelf_move_down">Move shelf down</string>
+    <string name="library_shelf_selection_none">Not on any shelf</string>
+    <plurals name="library_shelf_selected_count">
+        <item quantity="one">%1$d shelf selected</item>
+        <item quantity="other">%1$d shelves selected</item>
+    </plurals>
+    <string name="library_shelf_duplicate_name_detail">Shelf %1$d</string>
+    <string name="library_shelf_arrange_single_hint">Add another book to this shelf to change the order.</string>
+    <string name="library_shelf_moved_announcement">%1$s, %2$s</string>
+    <string name="library_shelf_book_edition">Copy %1$d</string>
+    <string name="library_shelf_book_unknown_author">Unknown author</string>
+    <string name="library_shelf_delete_named">Delete %1$s</string>
+    <string name="library_shelf_delete_title">Delete “%1$s”?</string>
+    <string name="library_shelf_delete_empty_message">Your books, notes, and reading history stay in your library.</string>
+    <plurals name="library_shelf_delete_books_message">
+        <item quantity="one">Its book stays in your library, with its notes and reading history.</item>
+        <item quantity="other">Its %1$d books stay in your library, with their notes and reading history.</item>
+    </plurals>
+</resources>

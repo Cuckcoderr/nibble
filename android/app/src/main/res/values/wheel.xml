@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The minus and plus of a setting in the list, for example "Decrease Size". -->
+    <string name="wheel_less">Decrease %1$s</string>
+    <string name="wheel_more">Increase %1$s</string>
+    <!-- Reading settings. Each name stands in a narrow slice. -->
+    <string name="wheel_color">Color</string>
+    <string name="wheel_font">Font</string>
+    <string name="wheel_size">Size</string>
+    <string name="wheel_lines">Lines</string>
+    <string name="wheel_margins">Margins</string>
+    <string name="wheel_words">Words</string>
+    <string name="wheel_words_value">%1$d words</string>
+    <string name="wheel_align">Align</string>
+    <string name="wheel_hand">Hand</string>
+    <string name="wheel_reset">Reset</string>
+    <string name="wheel_notices">Licenses</string>
+    <string name="wheel_open_notices">Open font licenses</string>
+</resources>

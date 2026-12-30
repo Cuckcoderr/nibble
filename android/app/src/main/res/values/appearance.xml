@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_theme_light">Light</string>
+    <string name="appearance_theme_cream">Cream</string>
+    <string name="appearance_edit_reading_style">Reading style</string>
+    <string name="appearance_sample_paragraph_1">The lantern cast a steady amber circle across the chart table, leaving the far corners of the cabin in quiet shadow.</string>
+    <string name="appearance_sample_paragraph_2">She turned another page slowly, tracing the margin note left years earlier.</string>
+    <string name="appearance_reading_font">Reading font</string>
+    <string name="appearance_font_system_serif">Phone serif</string>
+    <string name="appearance_font_system_sans">Phone sans</string>
+    <string name="appearance_font_literata">Literata</string>
+    <string name="appearance_font_atkinson">Atkinson</string>
+    <string name="appearance_font_atkinson_full">Atkinson Hyperlegible Next</string>
+    <string name="appearance_line_spacing">Line spacing</string>
+    <string name="appearance_line_spacing_compact">Close</string>
+    <string name="appearance_line_spacing_standard">Normal</string>
+    <string name="appearance_line_spacing_relaxed">Open</string>
+    <string name="appearance_margins">Side margins</string>
+    <string name="appearance_margin_narrow">Narrow</string>
+    <string name="appearance_margin_standard">Normal</string>
+    <string name="appearance_margin_wide">Wide</string>
+    <string name="appearance_tap_previous">Previous</string>
+    <string name="appearance_tap_next">Next</string>
+    <string name="appearance_reset_reading_style">Reset reading settings</string>
+    <string name="appearance_font_notices">Font licenses</string>
+    <string name="appearance_font_notices_title">Font licenses</string>
+    <string name="appearance_font_notices_tab_summary">Summary</string>
+    <string name="appearance_font_notices_tab_literata">Literata OFL</string>
+    <string name="appearance_font_notices_tab_atkinson">Atkinson OFL</string>
+    <string name="appearance_font_notices_tab_rubik">Rubik OFL</string>
+    <string name="appearance_font_notices_unavailable">Couldn’t read the font licenses on this phone.</string>
+</resources>

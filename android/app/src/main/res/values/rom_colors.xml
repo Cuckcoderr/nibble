@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light startup and splash palette. The background matches ReaderTokens.Light. -->
+    <color name="rom_launch_background">#F7F7F5</color>
+
+    <!-- The swallow of the icon and of the start of the app. The same by day and by night. Android 13 colors the monochrome one. -->
+    <color name="rom_icon_paper_start">#F8EED8</color>
+    <color name="rom_icon_paper_end">#EFDFBD</color>
+    <color name="rom_icon_legacy_border">#E3D2AC</color>
+    <color name="rom_icon_sticker_edge">#FFFDF8</color>
+    <color name="rom_icon_bird">#22355F</color>
+    <color name="rom_icon_throat">#C8452F</color>
+    <color name="rom_icon_monochrome">#000000</color>
+</resources>

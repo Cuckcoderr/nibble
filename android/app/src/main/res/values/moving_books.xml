@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="moving_pick_more">Pick more</string>
+    <string name="moving_take_off">Take off shelf</string>
+    <plurals name="moving_picked">
+        <item quantity="one">%1$d book picked</item>
+        <item quantity="other">%1$d books picked</item>
+    </plurals>
+    <string name="moving_tap_name">Tap a blue name to move them</string>
+    <string name="moving_tap_books">Tap the books to move</string>
+    <!-- For TalkBack: what a tap does while books are picked, and the action that starts it. -->
+    <string name="moving_pick">Pick</string>
+    <string name="moving_let_go">Let go</string>
+    <string name="moving_move_here">Move the picked books here</string>
+    <string name="moving_moved">Moved to %1$s.</string>
+    <string name="moving_taken_off">Off the shelf. Still in your library.</string>
+    <string name="library_on_no_shelf">on no shelf</string>
+    <string name="all_shelves">All shelves</string>
+    <string name="all_shelves_actions">Actions for %1$s</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="finish_the_end">The end</string>
+    <plurals name="finish_words">
+        <item quantity="one">%1$s word</item>
+        <item quantity="other">%1$s words</item>
+    </plurals>
+    <!-- "4 h 10 min, 48,000 words". -->
+    <string name="finish_time_and_words">%1$s, %2$s</string>
+    <string name="finish_how">How you read it</string>
+    <string name="finish_days">First page to last</string>
+    <plurals name="finish_day_count">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <string name="finish_pace">Your pace</string>
+    <string name="finish_words_a_minute">%1$d words a minute</string>
+    <string name="finish_marks">Passages you marked</string>
+    <string name="finish_most_marked">Most marked chapter</string>
+    <string name="finish_notes">Notes you wrote</string>
+    <string name="finish_saved_words">Saved words</string>
+    <string name="finish_journal">Journal entries</string>
+    <string name="finish_times">Times you finished it</string>
+    <string name="finish_this_year">Books finished in %1$s</string>
+    <string name="finish_put_on_shelf">Put it on a shelf</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="rom_light_system_bars">false</bool>
+
+    <!--
+        Only override Base.Theme.ReadOnMob here (not Theme.ReadOnMob or Theme.ReadOnMob.Launch)
+        so API-version overrides in values-v27 and values-v31 remain active in night mode.
+    -->
+    <style name="Base.Theme.ReadOnMob" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/rom_launch_background</item>
+        <item name="android:colorBackground">@color/rom_launch_background</item>
+        <item name="android:statusBarColor">@color/rom_launch_background</item>
+        <item name="android:navigationBarColor">@color/rom_launch_background</item>
+        <item name="android:windowLightStatusBar">@bool/rom_light_system_bars</item>
+    </style>
+</resources>

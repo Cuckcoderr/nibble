@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="place_finished_today">Finished today</string>
+    <string name="place_later">Later</string>
+    <string name="place_hint">Drag it to a gap, or tap a gap or End</string>
+    <string name="place_missed">That gap has changed. Choose another one.</string>
+    <string name="place_no_shelves">Make a shelf for it, or choose Later</string>
+    <string name="place_new_shelf">+ New shelf</string>
+    <string name="place_end">End</string>
+    <!-- For TalkBack. The first is a book title and the second a shelf name. -->
+    <string name="place_gap_before">Before %1$s, on %2$s</string>
+    <string name="place_end_of">End of %1$s</string>
+    <string name="place_landed_end">At the end of\n%1$s</string>
+    <string name="place_landed_start">At the start of\n%1$s</string>
+    <string name="place_landed_first">The first book on\n%1$s</string>
+    <string name="place_landed_after">After %1$s\non %2$s</string>
+    <!-- For TalkBack: the book, its place, and its position such as "Second of three". -->
+    <string name="place_landed_spoken">%1$s. %2$s. %3$s.</string>
+    <string name="place_undo">Undo</string>
+</resources>

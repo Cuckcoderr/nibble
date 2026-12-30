@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quote_card_include_brand">Show “Nibble” on the picture</string>
+    <string name="quote_card_edit_excerpt_hint">Words</string>
+    <string name="quote_card_edit_excerpt_note">Only the picture changes. Your note stays as it is.</string>
+    <string name="quote_card_reset_excerpt">Reset the words</string>
+    <string name="quote_card_done">Done</string>
+    <string name="quote_card_rendering_preview">Making the picture…</string>
+    <string name="quote_card_empty_reason">Type some words first.</string>
+    <string name="quote_card_overflow_with_taller">These words don’t fit the %1$s shape. Try %2$s, or use fewer words.</string>
+    <string name="quote_card_overflow_shorten_only">These words are too long for the picture. Use fewer words.</string>
+    <string name="quote_card_use_taller_format">Use %1$s</string>
+    <string name="quote_card_share_unavailable">No app on this phone can take this picture.</string>
+    <string name="quote_card_share_error">Couldn’t make the picture: %1$s</string>
+</resources>

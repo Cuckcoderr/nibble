@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="restore_preview_conflict_positions">Books with another place for you: %1$d</string>
+    <string name="restore_preview_conflict_notes">Edited notes: %1$d</string>
+    <string name="restore_preview_conflict_book_mismatch">Items that belong to another book: %1$d</string>
+    <string name="restore_error_insufficient_space">Not enough free storage space to restore this backup. Free up space and try again.</string>
+    <string name="restore_error_publish_failed">Couldn’t finish saving restored book files. Your existing files were kept; reopen the app after freeing space to finish recovery.</string>
+    <string name="restore_preview_setting_change">%1$s %2$s to %3$s</string>
+    <string name="restore_preview_setting_preserved_option">%1$s (%2$s)</string>
+    <string name="restore_preview_setting_font_size">Size</string>
+    <string name="restore_preview_setting_sp_value">%1$d</string>
+    <string name="restore_preview_setting_words_per_slide">Words</string>
+    <string name="restore_preview_setting_navigation">Hand</string>
+    <string name="restore_preview_setting_left_handed">Left-handed</string>
+    <string name="restore_preview_setting_right_handed">Right-handed</string>
+    <string name="restore_preview_setting_library_layout">Library</string>
+    <string name="restore_preview_setting_layout_grid">Covers</string>
+    <string name="restore_preview_setting_layout_list">List</string>
+    <string name="restore_preview_conflict_highlights">Highlights that differ or overlap: %1$d</string>
+</resources>

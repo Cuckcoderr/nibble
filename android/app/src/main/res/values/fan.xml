@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fan_panel">Chosen words</string>
+    <string name="fan_new">+ New</string>
+    <string name="fan_note">Note</string>
+    <string name="fan_rename">Rename</string>
+    <string name="fan_rename_named">Rename %1$s</string>
+    <string name="fan_full">Eight is the most a book can have.</string>
+    <string name="fan_new_title">New category</string>
+    <string name="fan_rename_title">Rename category</string>
+    <string name="fan_name">Name</string>
+    <string name="fan_add">Add</string>
+    <string name="fan_save">Save</string>
+    <!-- Under the name field. Each one is the reason that nothing was saved. -->
+    <string name="fan_name_empty">Type a name first.</string>
+    <string name="fan_name_long">A name can have up to 24 letters.</string>
+    <string name="fan_name_taken">That name is already used.</string>
+    <string name="fan_name_failed">Couldn’t save the category. Try again.</string>
+    <string name="fan_marked">Marked as %1$s.</string>
+    <string name="fan_remove_short">Remove</string>
+    <string name="fan_remove">Remove highlight</string>
+    <string name="fan_removed">Highlight removed.</string>
+    <string name="fan_quote_picture">Quote picture</string>
+    <string name="fan_overlap">Some of these words are already marked. Change them to %1$s?</string>
+    <string name="fan_change">Change</string>
+</resources>

@@ -1,0 +1,42 @@
+Nibble - Bundled Font Notices
+
+This application bundles static TrueType (.ttf) fonts for offline use.
+The Literata and Atkinson files are unmodified.
+The Rubik files are fixed weights cut from the variable font that the Rubik project publishes.
+Each font family is licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+1. Literata (Version 3.103, 12pt text optical size)
+Copyright:
+Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
+Upstream source:
+https://github.com/googlefonts/literata
+Tag: 3.103 (commit 0c2761b727a1b3a7cffd313c37f0f5163dfc7a63)
+License:
+SIL Open Font License, Version 1.1
+Reserved Font Names:
+None declared in OFL.txt.
+
+2. Atkinson Hyperlegible Next (Version 2.001)
+Copyright:
+Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
+Upstream source:
+https://github.com/googlefonts/atkinson-hyperlegible-next
+Commit: 7925f50f649b3813257faf2f4c0b381011f434f1
+License:
+SIL Open Font License, Version 1.1
+Reserved Font Names:
+None declared in OFL.txt.
+
+3. Rubik (Version 2.300, interface font)
+Copyright:
+Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+Upstream source:
+https://github.com/googlefonts/rubik
+Commit: e337a5f69a9bea30e58d05bd40184d79cc099628
+File: fonts/variable/Rubik[wght].ttf
+Changes:
+Cut to fixed weights 400, 500, 600 and 700 with fontTools.
+License:
+SIL Open Font License, Version 1.1
+Reserved Font Names:
+None declared in OFL.txt.

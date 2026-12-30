@@ -1,0 +1,16 @@
+name: Android build tools
+description: Prepare the JDK, Gradle cache and Android SDK on a GitHub Linux runner
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+    - shell: bash
+      run: |
+        sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        # yes exits on a broken pipe once sdkmanager has read all prompts.
+        (set +o pipefail; yes | "$sdk" --licenses >/dev/null)
+        "$sdk" "platforms;android-37.1" "build-tools;37.0.0" "platform-tools"
