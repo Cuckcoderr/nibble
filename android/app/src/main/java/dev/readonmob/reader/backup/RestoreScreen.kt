@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.readonmob.reader.GlassButton
+import dev.readonmob.reader.IgnoreTouchesUnderOtherApps
 import dev.readonmob.reader.LocalLeftHanded
 import dev.readonmob.reader.R
 import dev.readonmob.reader.ReaderIcon
@@ -80,6 +81,7 @@ internal fun RestoreScreen(
 
     // A running restore cannot be called back, so Back waits for its end.
     BackHandler { if (!busy) onDismiss() }
+    IgnoreTouchesUnderOtherApps()
 
     val glass = rememberBehindGlass()
     Box(Modifier.fillMaxSize().background(colors.background)) {

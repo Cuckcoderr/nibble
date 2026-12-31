@@ -24,6 +24,9 @@ internal object SqliteDictionaryStore {
     const val EXPECTED_SCHEMA_VERSION = 1
     private val SQLITE_MAGIC = "SQLite format 3\u0000".toByteArray(Charsets.US_ASCII)
 
+    /** The built-in edition has 638 letters here. */
+    private const val MOST_META_LETTERS = 1_000_000
+
     private val REQUIRED_TABLES = setOf(
         "edition_meta",
         "entries",
@@ -137,6 +140,19 @@ internal object SqliteDictionaryStore {
         SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
     )
 
+    /** A table that stores its rows. A virtual table or a worked-out column could make endless text from a small file. */
+    private fun SQLiteDatabase.hasPlainTable(name: String): Boolean {
+        val stored = rawQuery(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ? AND sql NOT LIKE 'CREATE VIRTUAL%';",
+            arrayOf(name),
+        ).use { it.moveToFirst() }
+        // Versions of SQLite without this pragma answer with no rows. They have no such columns either.
+        return stored && rawQuery("PRAGMA table_xinfo($name);", null).use { c ->
+            val hidden = c.getColumnIndex("hidden")
+            generateSequence { c.moveToNext().takeIf { it } }.none { hidden >= 0 && c.getInt(hidden) != 0 }
+        }
+    }
+
     private fun validateOpenDatabase(
         db: SQLiteDatabase,
         expectedEditionId: String?,
@@ -152,11 +168,7 @@ internal object SqliteDictionaryStore {
             )
         }
 
-        val tables = HashSet<String>()
-        db.rawQuery("SELECT name FROM sqlite_master WHERE type = 'table';", null).use { c ->
-            while (c.moveToNext()) tables.add(c.getString(0))
-        }
-        val missingTables = REQUIRED_TABLES - tables
+        val missingTables = REQUIRED_TABLES.filterNot { db.hasPlainTable(it) }
         if (missingTables.isNotEmpty()) {
             return SqliteEditionValidationResult.Invalid(
                 DictionaryError.CorruptedEdition("Missing required tables: ${missingTables.sorted().joinToString()}"),
@@ -177,8 +189,9 @@ internal object SqliteDictionaryStore {
         }
 
         val meta = LinkedHashMap<String, String>()
+        val room = DictionaryReadLimit(MOST_META_LETTERS)
         db.rawQuery("SELECT key, value FROM edition_meta;", null).use { c ->
-            while (c.moveToNext()) meta[c.getString(0)] = c.getString(1)
+            while (c.moveToNext()) meta[room.take(c.getString(0))] = room.take(c.getString(1))
         }
         val missingMeta = REQUIRED_META_KEYS - meta.keys
         if (missingMeta.isNotEmpty()) {

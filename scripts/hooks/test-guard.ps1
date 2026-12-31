@@ -3,6 +3,11 @@ $guard = Join-Path $PSScriptRoot "pre-tool-guard.ps1"
 $cases = @(
     @("deny", "adb uninstall dev.readonmob.reader"), @("deny", "adb -s emulator-5556 shell pm clear dev.readonmob.reader"),
     @("deny", "git push"), @("deny", "git add . && git push origin main"), @("deny", "git -C C:/project push"), @("deny", "git remote add origin https://example.org/x"),
+    @("deny", "git push https://github.com/Cuckcoderr/other.git main:refs/heads/main"), @("deny", "git push https://github.com/Cuckcoderr/nibble.git"),
+    @("deny", "git push --force https://github.com/Cuckcoderr/nibble.git main:refs/heads/main"), @("deny", "git push https://github.com/Cuckcoderr/nibble.git +main:refs/heads/main"),
+    @("deny", "git push https://github.com/Cuckcoderr/nibble.git main:refs/heads/main --force"), @("deny", "git push https://github.com/Cuckcoderr/nibble.git :refs/heads/main"),
+    @("deny", "git push --mirror https://github.com/Cuckcoderr/nibble.git"), @("deny", "git push https://github.com/Cuckcoderr/nibble.git main:refs/heads/main; git push origin main"),
+    @("allow", "git push https://github.com/Cuckcoderr/nibble.git main:refs/heads/main"), @("allow", "git push https://github.com/Cuckcoderr/nibble.git abc123:refs/heads/security-repairs && git status"),
     @("deny", "git reset --hard HEAD~1"), @("deny", "rm -rf android/app/schemas"), @("deny", "rm -r .git"), @("deny", "rm -rf docs/design/identity/approved"),
     @("deny", "cd android && ./gradlew.bat :app:assembleDebug"), @("deny", "./gradlew connectedAndroidTest"),
     @("deny", "adb shell input tap 5 5"), @("deny", "adb install -r app.apk"), @("deny", "adb -s PHONE123 shell ls"),

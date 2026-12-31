@@ -17,6 +17,19 @@ private const val EDGE_MARKS = ".-' "
 
 private val opened = AtomicLong()
 
+/** The longest word of the built-in edition has 2,372 letters of meanings, and one lookup reads up to 40 words. */
+private const val MOST_LOOKUP_LETTERS = 4_000_000
+
+/** Counts the text read from a dictionary, so a damaged or hostile one cannot fill the memory. */
+internal class DictionaryReadLimit(private var letters: Int) {
+    fun <T : String?> take(text: T): T {
+        // Short rows need room too.
+        letters -= (text?.length ?: 0) + 16
+        if (letters < 0) throw SQLiteException("The dictionary has too much text in one place.")
+        return text
+    }
+}
+
 internal class SqliteDictionaryHandle(
     val file: File,
     val editionId: String,
@@ -64,23 +77,24 @@ internal class SqliteDictionaryHandle(
         val norm = normalizeLookupKey(rawQuery)
         if (norm.isEmpty()) return@read emptyList()
 
-        var rows = queryIndexRows(norm, safeLimit, exactOrFoldedOnly = false)
+        val room = DictionaryReadLimit(MOST_LOOKUP_LETTERS)
+        var rows = queryIndexRows(norm, safeLimit, room, exactOrFoldedOnly = false)
 
         val bare = norm.trim { it in EDGE_MARKS }
         if (rows.isEmpty() && bare.isNotEmpty() && bare != norm) {
-            rows = queryIndexRows(bare, safeLimit, exactOrFoldedOnly = false)
+            rows = queryIndexRows(bare, safeLimit, room, exactOrFoldedOnly = false)
         }
 
         if (rows.isEmpty()) {
             val folded = foldLookupKey(bare.ifEmpty { norm })
             if (folded.isNotEmpty() && folded != norm && folded != bare) {
-                rows = queryIndexRows(folded, safeLimit, exactOrFoldedOnly = false)
+                rows = queryIndexRows(folded, safeLimit, room, exactOrFoldedOnly = false)
             }
         }
 
         if (rows.isEmpty() && language == "en" && ' ' !in bare && bare.length >= 4) {
             for (fallback in englishFallbackStems(bare)) {
-                val stemRows = queryIndexRows(fallback.stem, safeLimit, exactOrFoldedOnly = true)
+                val stemRows = queryIndexRows(fallback.stem, safeLimit, room, exactOrFoldedOnly = true)
                 if (stemRows.isNotEmpty()) {
                     rows = stemRows.map { row ->
                         row.copy(
@@ -101,8 +115,8 @@ internal class SqliteDictionaryHandle(
             if (row.entryId !in deduped) deduped[row.entryId] = row
         }
         val orderedIds = deduped.keys.toList()
-        val sensesByEntry = loadSensesByEntry(orderedIds)
-        val relationsByEntry = if (includeRelations) loadRelationsByEntry(orderedIds) else emptyMap()
+        val sensesByEntry = loadSensesByEntry(orderedIds, room)
+        val relationsByEntry = if (includeRelations) loadRelationsByEntry(orderedIds, room) else emptyMap()
 
         orderedIds.mapNotNull { entryId ->
             val row = deduped.getValue(entryId)
@@ -200,7 +214,7 @@ internal class SqliteDictionaryHandle(
     private fun hasLookupKeyInternal(key: String): Boolean =
         db.rawQuery("SELECT 1 FROM lookup_index WHERE lookup_key = ? LIMIT 1;", arrayOf(key)).use { it.moveToFirst() }
 
-    private fun queryIndexRows(key: String, limit: Int, exactOrFoldedOnly: Boolean): List<MatchedEntryRow> {
+    private fun queryIndexRows(key: String, limit: Int, room: DictionaryReadLimit, exactOrFoldedOnly: Boolean): List<MatchedEntryRow> {
         val priorityClause = if (exactOrFoldedOnly) "AND li.priority <= 1" else ""
         val sql = """
             SELECT li.key_kind, li.match_label, li.priority,
@@ -217,18 +231,18 @@ internal class SqliteDictionaryHandle(
                 while (c.moveToNext()) {
                     add(
                         MatchedEntryRow(
-                            keyKind = c.getString(0),
-                            matchLabel = c.getStringOrNull(1),
+                            keyKind = room.take(c.getString(0)),
+                            matchLabel = room.take(c.getStringOrNull(1)),
                             priority = c.getInt(2),
                             entryId = c.getLong(3),
-                            headword = c.getString(4),
-                            langCode = c.getString(5),
-                            pos = c.getString(6),
+                            headword = room.take(c.getString(4)),
+                            langCode = room.take(c.getString(5)),
+                            pos = room.take(c.getString(6)),
                             etymologyNum = c.getInt(7),
-                            pronunciation = c.getStringOrNull(8),
-                            pronunciationsJson = c.getStringOrNull(9),
-                            etymology = c.getStringOrNull(10),
-                            sourceRef = c.getString(11),
+                            pronunciation = room.take(c.getStringOrNull(8)),
+                            pronunciationsJson = room.take(c.getStringOrNull(9)),
+                            etymology = room.take(c.getStringOrNull(10)),
+                            sourceRef = room.take(c.getString(11)),
                         ),
                     )
                 }
@@ -236,7 +250,7 @@ internal class SqliteDictionaryHandle(
         }
     }
 
-    private fun loadSensesByEntry(entryIds: List<Long>): Map<Long, List<DictionarySense>> {
+    private fun loadSensesByEntry(entryIds: List<Long>, room: DictionaryReadLimit): Map<Long, List<DictionarySense>> {
         if (entryIds.isEmpty()) return emptyMap()
         val placeholders = entryIds.joinToString(",") { "?" }
         val args = entryIds.map { it.toString() }.toTypedArray()
@@ -251,9 +265,9 @@ internal class SqliteDictionaryHandle(
                 grouped.getOrPut(c.getLong(0)) { ArrayList() }.add(
                     DictionarySense(
                         order = c.getInt(1),
-                        gloss = c.getString(2),
-                        usageTags = parseJsonStringList(c.getStringOrNull(3)),
-                        synonyms = parseJsonStringList(c.getStringOrNull(4)),
+                        gloss = room.take(c.getString(2)),
+                        usageTags = parseJsonStringList(room.take(c.getStringOrNull(3))),
+                        synonyms = parseJsonStringList(room.take(c.getStringOrNull(4))),
                     ),
                 )
             }
@@ -261,7 +275,7 @@ internal class SqliteDictionaryHandle(
         return grouped
     }
 
-    private fun loadRelationsByEntry(entryIds: List<Long>): Map<Long, List<DictionaryRelation>> {
+    private fun loadRelationsByEntry(entryIds: List<Long>, room: DictionaryReadLimit): Map<Long, List<DictionaryRelation>> {
         if (entryIds.isEmpty()) return emptyMap()
         val placeholders = entryIds.joinToString(",") { "?" }
         val args = entryIds.map { it.toString() }.toTypedArray()
@@ -273,8 +287,8 @@ internal class SqliteDictionaryHandle(
         val grouped = LinkedHashMap<Long, MutableList<DictionaryRelation>>(entryIds.size)
         db.rawQuery(sql, args).use { c ->
             while (c.moveToNext()) {
-                val type = parseRelationType(c.getString(1)) ?: continue
-                grouped.getOrPut(c.getLong(0)) { ArrayList() }.add(DictionaryRelation(type, c.getString(2)))
+                val type = parseRelationType(room.take(c.getString(1))) ?: continue
+                grouped.getOrPut(c.getLong(0)) { ArrayList() }.add(DictionaryRelation(type, room.take(c.getString(2))))
             }
         }
         return grouped

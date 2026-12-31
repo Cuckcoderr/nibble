@@ -14,14 +14,12 @@ internal object CoverThumbnail {
     fun write(zip: ZipFile, entryName: String, coverFile: File) {
         val entry = zip.getEntry(entryName) ?: return
         val bitmap = try {
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, bounds) }
+            val bounds = zip.coverBounds(entry) ?: return
             val longestEdge = maxOf(bounds.outHeight, bounds.outWidth)
-            if (longestEdge <= 0) return
             var sample = 1
             while (longestEdge / sample > COVER_MAX_EDGE) sample *= 2
             val options = BitmapFactory.Options().apply { inSampleSize = sample }
-            zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, options) }
+            zip.picture(entry).use { BitmapFactory.decodeStream(it, null, options) }
         } catch (_: IOException) {
             // An unreadable optional image still allows the book to be imported.
             null

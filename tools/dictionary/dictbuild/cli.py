@@ -9,7 +9,7 @@ from pathlib import Path
 from .builder import (
     DEFAULT_CHUNK_SIZE_BYTES,
     build_sqlite_edition,
-    sha256_file,
+    checked_sha256,
     unpack_packaged_edition,
     verify_sqlite_integrity,
 )
@@ -24,7 +24,7 @@ def _cmd_build_kaikki(args: argparse.Namespace) -> None:
     src = Path(args.input)
     out = Path(args.output)
     stats = BuildStats()
-    source_sha = args.source_sha256 or sha256_file(src)
+    source_sha = checked_sha256(src, args.source_sha256)
     source_size = src.stat().st_size
 
     is_compact = args.profile == "compact"
@@ -126,7 +126,7 @@ def _cmd_build_oewn(args: argparse.Namespace) -> None:
     src = Path(args.input)
     out = Path(args.output)
     stats = BuildStats()
-    source_sha = args.source_sha256 or sha256_file(src)
+    source_sha = checked_sha256(src, args.source_sha256)
     source_size = src.stat().st_size
 
     entries, redirects = parse_oewn_xml(src, stats, max_senses_per_entry=args.max_senses)

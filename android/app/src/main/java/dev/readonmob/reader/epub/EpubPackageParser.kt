@@ -134,6 +134,7 @@ internal object EpubPackageParser {
                                     throw UnsupportedEpubException("Fixed-layout EPUBs are not supported.", reason = EpubImportFailure.FIXED_PAGES)
                                 }
                                 spine.add(requiredAttribute("idref"))
+                                if (spine.size > MAX_SPINE_ITEMS) throw UnsupportedEpubException("The EPUB reading order is too long.")
                             }
                         }
                     }
@@ -332,6 +333,9 @@ internal object EpubPackageParser {
 
     // Unpacked. The package file or contents of a book with 30,000 entries is about 6 MB.
     private const val MAX_METADATA_BYTES = 16L * 1024 * 1024
+
+    // Each item becomes a file, and a book can name the same chapter again and again.
+    private const val MAX_SPINE_ITEMS = 50_000
     private val whitespace = Regex("[\\s\\p{Z}]+") // A non-breaking space too.
     private val legacyFontMediaTypes = setOf(
         "application/font-sfnt", "application/vnd.ms-opentype", "application/font-woff",

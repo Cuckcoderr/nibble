@@ -29,11 +29,13 @@ internal object EpubIndexer {
         zip: ZipFile,
         publication: EpubPackage,
         directory: File,
+        mostText: Long = MOST_TEXT_BYTES,
         onProgress: (completed: Int, total: Int) -> Unit,
     ): Int {
         val context = currentCoroutineContext()
         val locale = localeOf(publication)
         val markupBudget = markupBudget()
+        var textLeft = mostText
         var totalWords = 0
 
         JsonWriter(File(directory, "index.json").bufferedWriter()).use { index ->
@@ -56,7 +58,7 @@ internal object EpubIndexer {
                 val section = if (isImage) {
                     Section()
                 } else {
-                    val (document, body) = parseSection(zip, entry, item.mediaType, markupBudget, context)
+                    val (document, body) = parseSection(zip, entry, item.mediaType, minOf(markupBudget, textLeft), context) { textLeft -= it }
                     val xmlTitle = document.selectFirst("head > title")?.text()
                         ?.let { whitespace.replace(it, " ").trim() }
                         ?.takeIf {
@@ -108,11 +110,13 @@ internal object EpubIndexer {
         mediaType: String,
         limit: Long,
         context: CoroutineContext,
+        onRead: (bytes: Long) -> Unit = {},
     ): Pair<Document, Element> {
         if (entry.size > limit) throw chapterMemoryError()
         val parser = if (mediaType == "application/xhtml+xml") Parser.xmlParser() else Parser.htmlParser()
         val document = zip.getInputStream(entry).use { stream ->
-            Jsoup.parse(LimitedInputStream(stream, limit, context), null, "", parser)
+            val limited = LimitedInputStream(stream, limit, context)
+            Jsoup.parse(limited, null, "", parser).also { onRead(limited.consumed) }
         }
         val body = document.selectFirst("body")
             ?: document.apply { dropXhtmlPrefix() }.selectFirst("body")
@@ -286,7 +290,8 @@ internal object EpubIndexer {
         private val limit: Long,
         private val context: CoroutineContext = EmptyCoroutineContext,
     ) : FilterInputStream(input) {
-        private var consumed = 0L
+        var consumed = 0L
+            private set
 
         override fun read(): Int {
             context.ensureActive()
@@ -340,6 +345,8 @@ internal object EpubIndexer {
     private fun Element.isPageBreak(): Boolean =
         "pagebreak" in attr("epub:type").split(whitespace) || "doc-pagebreak" in attr("role").split(whitespace)
 
+    /** All the text of a book, unpacked. A long book is a few MB, and one can name the same chapter again and again. */
+    private const val MOST_TEXT_BYTES = 256L * 1024 * 1024
     private const val XHTML_NAMESPACE = "http://www.w3.org/1999/xhtml"
     private const val SENTENCE_ENDS = ".!?…。！？"
     private const val SENTENCE_CLOSERS = "\"'”’»)] "

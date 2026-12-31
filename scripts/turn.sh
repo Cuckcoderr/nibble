@@ -131,7 +131,7 @@ start_cloud() { # PHONE. Waits for a phone on any codespace, wakes the codespace
         sleep 4
     done
     [[ $state == Available ]] || { echo "The codespace did not start. Its state is $state."; exit 1; }
-    on "cd /workspaces/readonmob && bash .devcontainer/phone.sh stop $port; bash .devcontainer/phone.sh start $port $1" || { echo "The cloud phone did not start."; exit 1; }
+    on "cd /workspaces/nibble && bash .devcontainer/phone.sh stop $port; bash .devcontainer/phone.sh start $port $1" || { echo "The cloud phone did not start."; exit 1; }
     # Every adb command of this turn goes to the adb server in the codespace. The line each minute keeps the codespace awake,
     # for 90 minutes at most. After that, or after a crash here, GitHub stops it by itself.
     # A large app fills the line, and an answer can then take minutes. So the connection gives up after ten minutes and not after 90 s.
@@ -144,7 +144,7 @@ start_cloud() { # PHONE. Waits for a phone on any codespace, wakes the codespace
     release "$cloud-boot-$space" $$
 }
 stop_cloud() {
-    on "cd /workspaces/readonmob && bash .devcontainer/phone.sh stop ${ANDROID_SERIAL#*-}" > /dev/null 2>&1
+    on "cd /workspaces/nibble && bash .devcontainer/phone.sh stop ${ANDROID_SERIAL#*-}" > /dev/null 2>&1
     [[ $tunnel ]] && kill "$tunnel" 2>/dev/null
 }
 rest_cloud() { # Stops the codespace two minutes after the last turn, unless a new one has come.

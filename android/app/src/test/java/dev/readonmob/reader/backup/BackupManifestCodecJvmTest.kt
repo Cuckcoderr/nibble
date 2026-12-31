@@ -8,6 +8,7 @@ import dev.readonmob.reader.data.JournalEntryEntity
 import dev.readonmob.reader.data.JournalSectionEntity
 import dev.readonmob.reader.data.NoteCategoryEntity
 import dev.readonmob.reader.data.NoteEntity
+import dev.readonmob.reader.data.ProgressDao
 import dev.readonmob.reader.data.ReadWordRangeEntity
 import dev.readonmob.reader.data.ReadingActivityDayEntity
 import dev.readonmob.reader.data.ReadingRunEntity
@@ -157,6 +158,23 @@ class BackupManifestCodecJvmTest {
             }
         """.trimIndent()
         assertTrue(runCatching { BackupManifestCodec.decodeAndValidate(dupDay, emptySet()) }.exceptionOrNull() is BackupFormatException)
+
+        // A day no calendar has closed Profile each time it opened, and Settings with it.
+        fun oneDay(dayEpoch: Long) = """
+            {
+              "format": "readonmob.local-backup",
+              "version": 1,
+              "books": [], "readingRuns": [], "readWordRanges": [], "notes": [], "includedEpubs": [],
+              "readingActivityDays": [{"dayEpoch": $dayEpoch, "activeMillis": 1000, "creditedWords": 10}]
+            }
+        """.trimIndent()
+        listOf(-999_999_999_999L, -2L, ProgressDao.MAX_EPOCH_DAY + 1, Long.MAX_VALUE).forEach { day ->
+            assertTrue("$day", runCatching { BackupManifestCodec.decodeAndValidate(oneDay(day), emptySet()) }.exceptionOrNull() is BackupFormatException)
+        }
+        // A phone whose clock starts at 1970 is a day behind it west of Greenwich.
+        listOf(-1L, 0L, ProgressDao.MAX_EPOCH_DAY).forEach { day ->
+            assertEquals(day, BackupManifestCodec.decodeAndValidate(oneDay(day), emptySet()).readingActivityDays.single().dayEpoch)
+        }
 
         // Non-object settings field is rejected cleanly
         val badSettings = """

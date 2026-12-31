@@ -4,6 +4,7 @@ import dev.readonmob.reader.data.GoalPeriodEntity
 import dev.readonmob.reader.data.GoalPeriodStates
 import dev.readonmob.reader.data.GoalRevisionEntity
 import dev.readonmob.reader.data.GoalTypeIds
+import dev.readonmob.reader.data.ProgressDao
 import dev.readonmob.reader.data.ReadingActivityDayEntity
 import dev.readonmob.reader.library.BookPageModel
 import dev.readonmob.reader.text.TextChapter
@@ -90,12 +91,12 @@ internal object ActivityFacts {
     private const val FARTHEST_DATE = 36_500L
 
     fun years(days: List<ReadingActivityDayEntity>, today: Long): List<Int> =
-        (days.filter { it.dayEpoch <= today && it.activeMillis > 0 }.map { yearOf(it.dayEpoch) } + yearOf(today)).distinct().sorted()
+        (days.filter { it.dayEpoch in ProgressDao.MIN_EPOCH_DAY..today && it.activeMillis > 0 }.map { yearOf(it.dayEpoch) } + yearOf(today)).distinct().sorted()
 
     /** Days after today come from a clock that has moved back. They wait until their day comes again. */
     fun year(year: Int, records: ActivityRecords): YearActivity {
         val today = records.today
-        val known = records.days.filter { it.dayEpoch <= today }
+        val known = records.days.filter { it.dayEpoch in ProgressDao.MIN_EPOCH_DAY..today }
         val firstRecord = known.filter { it.activeMillis > 0 || it.creditedWords > 0 }.minOfOrNull { it.dayEpoch }
         val isThisYear = year == yearOf(today)
         val start = LocalDate.of(year, 1, 1).toEpochDay()

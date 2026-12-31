@@ -102,8 +102,10 @@ def phone_is_free():
     return bool(re.search(r'dev\.readonmob\.reader\.speedtest\.a/|launcher', front, re.I))
 
 
-def end_emulator(port):
+def end_emulator(port, plan):
     """Ends a small emulator that hangs. turn.sh started it: nobody else uses this phone with these words on this port."""
+    if plan.get('cloud'):  # The next cloud turn stops the old phone on its port before it starts a new one.
+        return
     say(f'Ending the emulator on port {port} by force.')
     quiet('powershell', '-NoProfile', '-Command', "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(qemu-system|emulator)' -and "
           f"$_.CommandLine -match 'Small_Test' -and $_.CommandLine -match '-port {port}\\b' -and $_.CommandLine -match '-read-only' }} | "
@@ -132,7 +134,7 @@ def run_round(name, on_phone, plan):
     log, began = folder / 'run.log', time.time()
     start_of_log = log.stat().st_size if log.is_file() else 0
     with open(log, 'ab') as file:
-        turn = subprocess.Popen([plan['bash'], 'scripts/turn.sh', 'phone' if on_phone else 'test', 'python', '-X', 'utf8', *what],
+        turn = subprocess.Popen([plan['bash'], 'scripts/turn.sh', 'phone' if on_phone else 'cloud' if plan.get('cloud') else 'test', 'python', '-X', 'utf8', *what],
                                 cwd=ROOT, stdout=file, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, creationflags=HIDDEN)
     while turn.poll() is None:
         time.sleep(5)
@@ -141,14 +143,14 @@ def run_round(name, on_phone, plan):
             say(name, 'does not move. Its turn is ended by force.')
             quiet('taskkill', '/PID', str(turn.pid), '/T', '/F')
             ports = [line['serial'][-4:] for line in lines_of(name) if line['t'] == 'start' and line['serial'].startswith('emulator-')]
-            ports and end_emulator(ports[-1])
+            ports and end_emulator(ports[-1], plan)
             break
     text = log.read_bytes()[start_of_log:].decode('utf-8', 'replace')
     if 'An emulator that this script did not start is running' in text:  # Left behind by a turn that was cut off.
         for port in (5556, 5558):
             lock = ROOT / '.git' / f'readonmob-port-{port}'
             if not lock.exists():
-                end_emulator(port)
+                end_emulator(port, plan)
     if name.startswith('hunt-') and re.search(r'^RESULT', text, re.M):
         if not re.search(r'^RESULT .* faults: 0$', text, re.M):
             add_line(name, t='failed')
@@ -253,7 +255,7 @@ def run():
     STOP.unlink(missing_ok=True)
     if command == 'run' and any(home.glob('*/steps.jsonl')):
         end_old_walkers()
-    say(f'The bug log runs with {plan["app"]}, {plan["emulators"]} emulators{" and the phone" if plan["phone"] else ""}. {plan["minutes"] / 60:.1f} hours are left.')
+    say(f'The bug log runs with {plan["app"]}, {plan["emulators"]} {"cloud phones" if plan.get("cloud") else "emulators"}{" and the phone" if plan["phone"] else ""}. {plan["minutes"] / 60:.1f} hours are left.')
     team = [threading.Thread(target=keep_busy, args=(on_phone, plan), daemon=True) for on_phone in [False] * plan['emulators'] + [True] * plan['phone']]
     for worker in team:
         worker.start()

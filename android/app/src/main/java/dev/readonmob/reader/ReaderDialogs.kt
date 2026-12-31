@@ -1,5 +1,6 @@
 package dev.readonmob.reader
 
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -162,6 +163,22 @@ internal fun ReaderAlertDialog(
             }
         },
     )
+}
+
+/**
+ * For a question that changes saved data. Before Android 12, another app could draw over this window and borrow a tap.
+ * It is not for the whole app, because a screen dimmer also draws over everything.
+ */
+@Composable
+internal fun IgnoreTouchesUnderOtherApps() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return
+    val view = LocalView.current
+    DisposableEffect(view) {
+        val window = (view.parent as? DialogWindowProvider)?.window?.decorView ?: view.rootView
+        val before = window.filterTouchesWhenObscured
+        window.filterTouchesWhenObscured = true
+        onDispose { window.filterTouchesWhenObscured = before }
+    }
 }
 
 @Composable

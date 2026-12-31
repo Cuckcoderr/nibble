@@ -168,8 +168,16 @@ internal fun pictureSample(
     return sample
 }
 
+/** The size of a cover, or null for one that is damaged or over the limits of every other picture. */
+internal fun ZipFile.coverBounds(entry: ZipEntry): BitmapFactory.Options? {
+    if (entry.size > MAX_PICTURE_BYTES) return null
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    picture(entry).use { BitmapFactory.decodeStream(it, null, bounds) }
+    return bounds.takeIf { it.outWidth > 0 && it.outHeight > 0 && it.outWidth.toLong() * it.outHeight <= MAX_PICTURE_PIXELS }
+}
+
 /** A damaged book can name a false size for a file, so the bytes themselves are counted too. */
-private fun ZipFile.picture(entry: ZipEntry): InputStream =
+internal fun ZipFile.picture(entry: ZipEntry): InputStream =
     EpubIndexer.LimitedInputStream(getInputStream(entry), MAX_PICTURE_BYTES)
 
 /** One byte more than a drawing may have is enough to refuse it. */

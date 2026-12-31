@@ -41,6 +41,12 @@ class ActivityFactsJvmTest {
         assertEquals("A day after today comes from a clock that moved back", listOf(2026), ActivityFacts.years(listOf(read(day("2027-01-02"), 5)), today))
     }
 
+    @Test fun aDayThatNoCalendarHasIsLeftOut() {
+        val days = listOf(read(-999_999_999_999L, 5), read(today, 22))
+        assertEquals(listOf(2026), ActivityFacts.years(days, today))
+        assertEquals(today, year(days).firstDay)
+    }
+
     @Test fun theAverageStartsWithTheFirstRecordAndWaitsForSevenDays() {
         assertNull(year(listOf(read(today - 5, 60))).average)
         assertEquals(minutes(10), year(listOf(read(today - 6, 70))).average)
