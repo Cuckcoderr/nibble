@@ -82,7 +82,7 @@ internal abstract class NoteWithMarkFixture {
     protected lateinit var database: ReaderDatabase
     protected lateinit var annotations: AnnotationsViewModel
     protected lateinit var categories: BookCategoryStore
-    private lateinit var marks: ReaderHighlightController
+    protected lateinit var marks: ReaderHighlightController
     protected lateinit var bookId: String
     protected lateinit var chapters: List<TextChapter>
     private var showing by mutableStateOf(true)

@@ -123,6 +123,17 @@ class NoteDraftFlushJvmTest {
         assertEquals(found.draftId, undone.recoverableDraft?.id)
     }
 
+    /** The older category came back after a turn of the phone, because a change back to the start left the draft as it was. */
+    @Test
+    fun aChangeBackToTheStartReachesTheDraft() = runBlocking {
+        val opened = NoteEditorSessionState.fromNew(request).startingIn("first").copy(draftId = UUID.randomUUID().toString())
+        val moved = save(opened.withCategory("second"))
+
+        annotations.flushNoteDraftInBackground(moved.withCategory("first"))
+
+        assertEquals("first", annotations.loadNoteEditorSession(request).startingIn("first").writingInto(checkNotNull(opened.draftId)).categoryId)
+    }
+
     private suspend fun save(state: NoteEditorSessionState): NoteEditorSessionState {
         val result = annotations.saveNoteDraft(state) as DraftSaveResult.Saved
         return state.copy(draftUpdatedAtMillis = result.draft.updatedAtMillis)

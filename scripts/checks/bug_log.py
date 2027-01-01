@@ -161,7 +161,7 @@ def run_round(name, on_phone, plan):
 
 def keep_busy(on_phone, plan):
     """One line of work: takes round after round and starts each again until it is finished."""
-    who = 'Phone' if on_phone else 'Emulator'
+    who = 'Phone' if on_phone else 'Cloud phone' if plan.get('cloud') else 'Emulator'
     while not STOP.exists():
         name = next_round(on_phone)
         if name is None:
@@ -255,8 +255,10 @@ def run():
     STOP.unlink(missing_ok=True)
     if command == 'run' and any(home.glob('*/steps.jsonl')):
         end_old_walkers()
-    say(f'The bug log runs with {plan["app"]}, {plan["emulators"]} {"cloud phones" if plan.get("cloud") else "emulators"}{" and the phone" if plan["phone"] else ""}. {plan["minutes"] / 60:.1f} hours are left.')
-    team = [threading.Thread(target=keep_busy, args=(on_phone, plan), daemon=True) for on_phone in [False] * plan['emulators'] + [True] * plan['phone']]
+    say(f'The bug log runs with {plan["app"]}, {plan["emulators"]} {"cloud phones" if plan.get("cloud") else "emulators"}{f", {plan['pc']} on this PC" if plan.get("pc") else ""}{" and the phone" if plan["phone"] else ""}. {plan["minutes"] / 60:.1f} hours are left.')
+    # Cloud phones and emulators of this PC can share the rounds. Each worker knows where its own phone is.
+    places = [(False, plan)] * plan['emulators'] + [(False, dict(plan, cloud=False))] * plan.get('pc', 0) + [(True, plan)] * plan['phone']
+    team = [threading.Thread(target=keep_busy, args=place, daemon=True) for place in places]
     for worker in team:
         worker.start()
         time.sleep(2)
@@ -280,7 +282,7 @@ def run():
     say('The bug log ended.', report())
     STOP.unlink(missing_ok=True)
 
-    expected = [name for phone in (False, True) if plan['phone' if phone else 'emulators'] for name in rounds(phone)]
+    expected = [name for phone in (False, True) if (plan['phone'] if phone else plan['emulators'] + plan.get('pc', 0)) for name in rounds(phone)]
     missing = [name for name in expected if not is_done(name)]
     if missing:
         say('Incomplete:', ', '.join(missing))

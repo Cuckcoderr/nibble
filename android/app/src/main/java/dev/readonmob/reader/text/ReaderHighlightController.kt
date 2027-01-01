@@ -220,7 +220,10 @@ internal class ReaderHighlightController(
             is HighlightCommitResult.Applied -> marked(result.highlights.mapTo(LinkedHashSet()) { it.id }, category, HighlightUndo.Mark(result.undoToken))
             is HighlightCommitResult.ConfirmationRequired ->
                 mutableState.update { it.copy(pendingOverlap = PendingOverlapConfirmation(result.plan, category, selection)) }
-            HighlightCommitResult.StalePlan -> throw ChangeRefused(R.string.highlight_save_error)
+            // The marks changed while the question was open. The reader's yes was for the old ones, so this asks again only when
+            // other marks are in the way now.
+            HighlightCommitResult.StalePlan ->
+                if (confirmed) apply(category, selection, confirmed = false) else throw ChangeRefused(R.string.highlight_save_error)
             is HighlightCommitResult.Invalid -> throw ChangeRefused(messageFor(result.reason))
         }
     }

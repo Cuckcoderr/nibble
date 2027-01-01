@@ -9,8 +9,8 @@ import androidx.compose.foundation.text.contextmenu.provider.TextContextMenuData
 import androidx.compose.foundation.text.contextmenu.provider.TextContextMenuProvider
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.text.selection.SelectionState
 import androidx.compose.foundation.text.selection.TextSelectionColors
-import androidx.compose.foundation.text.selection.rememberSelectionState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -113,7 +113,9 @@ internal fun PassageSelectionHost(
     startWith: ExactTextSelection? = null,
     content: @Composable () -> Unit,
 ) {
-    val selectionState = rememberSelectionState()
+    // [startWith] brings the words back after a turn. A state that Compose saves itself is read before the page has a place on
+    // the screen, and words from two paragraphs then close the app.
+    val selectionState = remember { SelectionState() }
     val currentActions by rememberUpdatedState(actions)
     val attachNoteLabel = stringResource(R.string.reader_attach_note)
     val lookupLabel = stringResource(R.string.reader_lookup)

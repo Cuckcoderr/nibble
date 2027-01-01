@@ -65,7 +65,7 @@ internal fun ReaderNoteEditor(
     val lifecycleOwner = LocalLifecycleOwner.current
     val haptics = rememberReaderHaptics()
     var session by remember(request) { mutableStateOf<NoteEditorSessionState?>(null) }
-    var asksOverlap by remember(request) { mutableStateOf(false) }
+    var asksOverlap by rememberSaveable(request) { mutableStateOf(false) }
     var ownDraftId by rememberSaveable(request) { mutableStateOf(UUID.randomUUID().toString()) }
     // Every write of the draft waits for the one before it.
     val draftWrites = remember(request) { Mutex() }
@@ -84,7 +84,7 @@ internal fun ReaderNoteEditor(
             if (event == Lifecycle.Event.ON_STOP && !discarding && !reloading) {
                 // Read the state itself. A reload may have replaced it before the next frame.
                 session?.let { current ->
-                    if (current.hasMeaningfulChanges && current.draftStatus !is DraftSaveStatus.Saved &&
+                    if (current.draftIsBehind &&
                         current.commitStatus !is NoteCommitStatus.Saved && current.commitStatus !is NoteCommitStatus.Saving
                     ) {
                         annotations.flushNoteDraftInBackground(current)
@@ -130,17 +130,17 @@ internal fun ReaderNoteEditor(
 
     LaunchedEffect(session?.currentSnapshot, session?.commitStatus) {
         val current = session ?: return@LaunchedEffect
-        if (!current.hasMeaningfulChanges || current.draftStatus !is DraftSaveStatus.Unsaved ||
+        if (current.draftStatus !is DraftSaveStatus.Unsaved ||
             current.commitStatus is NoteCommitStatus.Saving
         ) return@LaunchedEffect
         delay(DRAFT_IDLE_FLUSH_MS)
         val latest = session ?: return@LaunchedEffect
-        if (!latest.hasMeaningfulChanges || latest.currentSnapshot != current.currentSnapshot) return@LaunchedEffect
+        if (latest.currentSnapshot != current.currentSnapshot) return@LaunchedEffect
         // A letter typed now restarts this effect. The save must still report its time, or the next one is refused as stale.
         withContext(NonCancellable) {
             draftWrites.withLock {
                 val waited = session ?: return@withLock
-                if (!discarding && waited.hasMeaningfulChanges && waited.draftStatus is DraftSaveStatus.Unsaved &&
+                if (!discarding && waited.draftStatus is DraftSaveStatus.Unsaved &&
                     waited.commitStatus !is NoteCommitStatus.Saving && waited.commitStatus !is NoteCommitStatus.Saved
                 ) storeDraft()
             }
