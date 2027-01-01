@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -65,6 +66,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.readonmob.reader.LocalLeftHanded
 import kotlin.math.roundToInt
 import dev.readonmob.reader.R
 import dev.readonmob.reader.ReaderMotion
@@ -392,6 +394,8 @@ internal fun QuoteEditWordsPanelContent(
             WordButton(
                 label = stringResource(R.string.reader_cancel),
                 onClick = onCancel,
+                // Done stands in the corner on the other side.
+                modifier = Modifier.align(if (LocalLeftHanded.current) AbsoluteAlignment.Right else AbsoluteAlignment.Left),
                 color = colors.onSurfaceVariant,
             )
         }

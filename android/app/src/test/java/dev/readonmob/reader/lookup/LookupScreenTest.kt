@@ -22,6 +22,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -128,6 +129,7 @@ class LookupScreenTest {
             }
         }
 
+        waitForAnswer("lamp")
         val panel = composeRule.onNodeWithTag("look_up_panel").getUnclippedBoundsInRoot()
         val word = composeRule.onNodeWithText("lamp").getUnclippedBoundsInRoot()
         // The dark corner covers the lowest 102 dp of the panel.
@@ -167,6 +169,7 @@ class LookupScreenTest {
             }
         }
 
+        waitForAnswer(words.last())
         for (left in listOf(false, true)) {
             leftHanded = left
             val corner = composeRule.onNodeWithText("Save").getUnclippedBoundsInRoot()
@@ -186,9 +189,37 @@ class LookupScreenTest {
         composeRule.onNodeWithText("Show full license text").performClick()
 
         restoration.emulateSavedInstanceStateRestore()
+        waitForAnswer()
 
         composeRule.onNodeWithText("Credits").assertExists()
         composeRule.onNodeWithText("Hide full license text").assertExists()
+    }
+
+    /** The list went back to its top, and the chosen meaning was out of sight. */
+    @Test
+    fun aLongAnswerStandsWhereItWasAfterATurn() {
+        val restoration = StateRestorationTester(composeRule)
+        show(convey.copy(senses = List(40) { DictionarySense(it + 1, "Meaning number ${it + 1} of a long answer.") }), restoration = restoration)
+        val low = { composeRule.onNodeWithText("Meaning number 30 of a long answer.") }
+        low().performScrollTo().performClick()
+
+        restoration.emulateSavedInstanceStateRestore()
+
+        composeRule.waitUntil("The answer stands where it was", 8_000) { runCatching { low().assertIsDisplayed() }.isSuccess }
+        composeRule.onNodeWithText("Save").assertIsEnabled()
+    }
+
+    @Test
+    fun theChosenMeaningStaysChosenAfterATurn() {
+        val restoration = StateRestorationTester(composeRule)
+        show(convey, restoration = restoration)
+        composeRule.onNodeWithText("To make known.").performClick()
+        composeRule.onNodeWithText("Save").assertIsEnabled()
+
+        restoration.emulateSavedInstanceStateRestore()
+        waitForAnswer()
+
+        composeRule.onNodeWithText("Save").assertIsEnabled()
     }
 
     @Test
@@ -200,12 +231,14 @@ class LookupScreenTest {
 
         found = convey.copy(editionId = "other-test", editionName = "Other dictionary")
         restoration.emulateSavedInstanceStateRestore()
+        waitForAnswer()
         composeRule.onNodeWithText("License and attribution").assertExists()
         composeRule.onNodeWithText("Credits").assertDoesNotExist()
 
         // Nor do they open by surprise when the dictionary is back.
         found = convey
         restoration.emulateSavedInstanceStateRestore()
+        waitForAnswer()
         composeRule.onNodeWithText("Credits").assertDoesNotExist()
     }
 
@@ -311,5 +344,11 @@ class LookupScreenTest {
             }
         }
         if (restoration == null) composeRule.setContent(content) else restoration.setContent(content)
+        waitForAnswer()
+    }
+
+    /** The dictionary answers from another thread, and the test rule does not wait for that by itself. */
+    private fun waitForAnswer(shows: String = "License and attribution") = composeRule.waitUntil("The answer shows $shows", 8_000) {
+        composeRule.onAllNodesWithText(shows).fetchSemanticsNodes().isNotEmpty()
     }
 }

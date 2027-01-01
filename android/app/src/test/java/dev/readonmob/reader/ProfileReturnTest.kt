@@ -105,8 +105,8 @@ class ProfileReturnTest {
 
     private fun arrow() = tap(hasContentDescription("Back"), "arrow")
     private fun scrollTo(matcher: SemanticsMatcher) {
-        wait("list", hasScrollToNodeAction())
-        rule.onAllNodes(hasScrollToNodeAction())[0].performScrollToNode(matcher)
+        // The list of the page before can still be there, or its books have not come yet.
+        rule.waitUntil("a list with it", 15_000) { runCatching { rule.onAllNodes(hasScrollToNodeAction())[0].performScrollToNode(matcher) }.isSuccess }
     }
 
     private fun kept(row: String) {

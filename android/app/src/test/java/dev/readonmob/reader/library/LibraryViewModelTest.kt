@@ -105,6 +105,33 @@ class LibraryViewModelTest {
         assertEquals(emptyList<String>(), dao.shelfIdsForBook(books[2].id))
     }
 
+    /** The page to move a book comes back after Android ended the app, and once it asked for a place again. */
+    @Test
+    fun aMovedBookStaysMovedAfterAndroidEndsTheAppAndUndoStillWorks() = runBlocking {
+        val books = "ab".map { BookEntity(it.toString().repeat(64), "Book $it", null, wordCount = 100, importedAtMillis = 1L) }
+        books.forEach { dao.addBook(it); dao.addRun(ReadingRunEntity(UUID.randomUUID().toString(), it.id, startedAtMillis = 1L, finishedAtMillis = 2L)) }
+        val trains = dao.createShelf("Trains").id
+        placements.place(trains, books[0].id, null)
+        placements.place(trains, books[1].id, null)
+        val saved = SavedStateHandle()
+        fun start() = LibraryViewModel.createForTest(application = application, savedState = saved, dao = dao, placements = placements)
+        val first = start()
+        tap { first.placeBook(books[1].id, PlaceTarget(trains, books[0].id), moving = true) }
+        val placed = withTimeout(5_000) { first.placing.first { it.placed != null } }
+
+        val again = start()
+        assertEquals(placed, again.placing.value)
+        tap { again.undoPlacing() }
+        withTimeout(5_000) { again.placing.first { it.placed == null } }
+        assertEquals(listOf(books[0].id, books[1].id), dao.shelfBooks(trains).map { it.bookId })
+        assertEquals("Nothing is left for the next visit", Placing(), start().placing.value)
+
+        // The page of a finished book does not come back, so it must leave nothing behind.
+        tap { again.placeBook(books[1].id, PlaceTarget(trains, books[0].id)) }
+        withTimeout(5_000) { again.placing.first { it.placed != null } }
+        assertEquals(Placing(), start().placing.value)
+    }
+
     @Test
     fun aBookPlacedJustBeforeBackDoesNotShowPlacedTheNextTime() = runBlocking {
         val book = BookEntity("d".repeat(64), "Book D", null, wordCount = 100, importedAtMillis = 1L)

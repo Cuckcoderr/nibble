@@ -83,6 +83,10 @@ internal data class NoteEditorSessionState(
     val hasMeaningfulChanges: Boolean
         get() = currentSnapshot != baseline
 
+    /** The stored draft does not hold this note yet. That is also so when the reader took back a change that was stored. */
+    val draftIsBehind: Boolean
+        get() = draftStatus !is DraftSaveStatus.Saved && (hasMeaningfulChanges || draftUpdatedAtMillis != null)
+
     /** Closing keeps these changes as a draft. A new note without words is nothing to keep, also after a star or a category. */
     val keepsADraft: Boolean
         get() = hasMeaningfulChanges && (isEditingExisting || effectiveExcerpt != null || body.isNotBlank())
@@ -197,7 +201,7 @@ internal data class NoteEditorSessionState(
     )
 
     private fun markEdited(updated: NoteEditorSessionState): NoteEditorSessionState = updated.copy(
-        draftStatus = if (updated.hasMeaningfulChanges) DraftSaveStatus.Unsaved else DraftSaveStatus.Clean,
+        draftStatus = if (updated.hasMeaningfulChanges || updated.draftUpdatedAtMillis != null) DraftSaveStatus.Unsaved else DraftSaveStatus.Clean,
         commitStatus = if (updated.commitStatus is NoteCommitStatus.Failed) NoteCommitStatus.Idle else updated.commitStatus,
     )
 

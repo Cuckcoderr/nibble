@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -53,6 +54,7 @@ import dev.readonmob.reader.data.HighlightMarker
 import dev.readonmob.reader.data.HighlightMutationStore
 import dev.readonmob.reader.data.NoteEntity
 import dev.readonmob.reader.data.WritingDraftKind
+import dev.readonmob.reader.data.WritingDraftPayload
 import dev.readonmob.reader.epub.EpubImporter
 import dev.readonmob.reader.text.ReaderHighlightController
 import dev.readonmob.reader.text.TextBookIndex
@@ -118,6 +120,51 @@ internal class NoteWithMarkHostTest : NoteWithMarkFixture() {
         val store = NoteStore(annotations, categories, controller, all)
         assertEquals(NoteSaving.Saved, store.save(wanted, store.load(wanted, UUID.randomUUID().toString()).withBody("A thought"), confirmed = false))
         assertEquals(1, database.highlightDao().forBook(book.id).single().startChapterIndex)
+    }
+
+    @Test
+    fun theQuestionAboutAnotherMarkStaysWhenThePhoneTurns() {
+        write("First thought") { press("Habits") }
+        val list = runBlocking { categories.forBook(bookId) }
+        val wanted = ReaderNoteRequest(bookId, 1, 3, "silver lantern", marksWords = true)
+        val store = NoteStore(annotations, categories, marks, chapters)
+        var shown by mutableStateOf(true)
+        ui.runOnIdle {
+            direct = {
+                val saved = rememberSaveableStateHolder()
+                if (shown) saved.SaveableStateProvider("note") {
+                    ReaderNoteEditor(wanted, annotations, store, list, "One", dark = false, leftHanded = false, onDismiss = {}) { _, modifier -> Box(modifier) }
+                }
+            }
+        }
+        ui.waitUntil(5_000) { ui.onAllNodesWithText("Save").fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithContentDescription("Your note").performTextInput("Other color")
+        ui.openNoteChoices()
+        press("People")
+        openPage("Done")
+        ui.onNodeWithText("Save").performClick()
+        ui.waitUntil(5_000) { ui.onAllNodesWithText("Change").fetchSemanticsNodes().isNotEmpty() }
+
+        ui.runOnIdle { shown = false }
+        ui.waitForIdle()
+        ui.runOnIdle { shown = true }
+
+        ui.waitUntil(5_000) { ui.onAllNodesWithText("Save").fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithText("Change").assertIsDisplayed()
+    }
+
+    @Test
+    fun aCategoryThatIsChosenBackReachesTheDraft() {
+        fun draftCategory() = runBlocking {
+            (AnnotationStore(database).observeDrafts(WritingDraftKind.NOTE).first().singleOrNull()?.payload as? WritingDraftPayload.NoteDraft)?.categoryId
+        }
+        val list = runBlocking { categories.forBook(bookId) }
+        open()
+        ui.openNoteChoices()
+        press("Habits")
+        ui.waitUntil(5_000) { draftCategory() == list.single { it.name == "Habits" }.id }
+        press("Ideas")
+        ui.waitUntil(5_000) { draftCategory() == list.single { it.name == "Ideas" }.id }
     }
 
     @Test

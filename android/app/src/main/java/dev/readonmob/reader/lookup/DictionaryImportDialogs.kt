@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.readonmob.reader.IgnoreTouchesUnderOtherApps
 import dev.readonmob.reader.R
 import dev.readonmob.reader.ReaderAlertDialog
 import dev.readonmob.reader.backup.SettingsSummaryFormat
@@ -41,6 +42,7 @@ internal fun DictionaryImportPreviewDialog(
         dismissLabel = stringResource(R.string.reader_cancel),
         enabled = canConfirm,
     ) {
+        IgnoreTouchesUnderOtherApps()
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -124,6 +126,7 @@ internal fun DictionaryRemoveConfirmDialog(
         dismissLabel = stringResource(R.string.reader_cancel),
         destructive = true,
     ) {
+        IgnoreTouchesUnderOtherApps()
         Text(
             text = stringResource(R.string.settings_dict_remove_body, "${pack.displayName}$sizeSuffix"),
             style = MaterialTheme.typography.bodyMedium,

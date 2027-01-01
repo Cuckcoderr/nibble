@@ -141,6 +141,8 @@ abstract class ProgressDao {
         /** A region such as Europe/Paris, Z, or an offset such as +05:30, alone or after UTC, GMT or UT. */
         private val zoneNamePattern = Regex("""Z|[A-Za-z][A-Za-z0-9~/._+-]+|(UTC|GMT|UT)?[+-]\d{1,2}(:?\d\d){0,2}""")
         const val MAX_TARGET = 365
+        /** A phone whose clock starts at 1970 is a day behind it west of Greenwich. */
+        const val MIN_EPOCH_DAY = -1L
         val MAX_EPOCH_DAY = java.time.LocalDate.of(9999, 12, 31).toEpochDay()
 
         fun revisionsOverlap(a: GoalRevisionEntity, b: GoalRevisionEntity): Boolean {

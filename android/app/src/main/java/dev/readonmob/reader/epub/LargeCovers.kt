@@ -94,14 +94,13 @@ internal object LargeCovers {
     private fun readCover(epub: File, smallEdge: Int): Bitmap? = try {
         ZipFile(epub).use { zip ->
             val entry = EpubPackageParser.readPackage(zip).coverEntry?.let(zip::getEntry) ?: return null
-            val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, options) }
+            val options = zip.coverBounds(entry) ?: return null
             val edge = max(options.outWidth, options.outHeight)
             if (edge <= smallEdge) return null
             options.inJustDecodeBounds = false
             options.inSampleSize = 1
             while (edge / (options.inSampleSize * 2) >= MAX_EDGE) options.inSampleSize *= 2
-            zip.getInputStream(entry).use { BitmapFactory.decodeStream(it, null, options) }?.let(::onWhite)
+            zip.picture(entry).use { BitmapFactory.decodeStream(it, null, options) }?.let(::onWhite)
         }
     } catch (_: IOException) {
         null

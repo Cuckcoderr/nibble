@@ -29,6 +29,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
@@ -82,7 +83,7 @@ internal abstract class NoteWithMarkFixture {
     protected lateinit var database: ReaderDatabase
     protected lateinit var annotations: AnnotationsViewModel
     protected lateinit var categories: BookCategoryStore
-    private lateinit var marks: ReaderHighlightController
+    protected lateinit var marks: ReaderHighlightController
     protected lateinit var bookId: String
     protected lateinit var chapters: List<TextChapter>
     private var showing by mutableStateOf(true)
@@ -176,14 +177,23 @@ internal abstract class NoteWithMarkFixture {
         ui.waitUntil(5_000) { ui.onAllNodes(SemanticsMatcher("field") { "Your note" in it.config.toString() }).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    /**
+     * A phone's keyboard opens and closes in its own time and moves the corner button, so a tap could miss it. This presses the
+     * button itself. NoteWithMarkHostTest taps it, without a keyboard.
+     */
     protected fun write(body: String, choose: () -> Unit) {
         open()
         ui.onNodeWithContentDescription("Your note").performTextInput(body)
         ui.openNoteChoices()
         choose()
-        openPage("Done")
-        ui.onNodeWithText("Save").performClick()
+        pressCorner("Done")
+        pressCorner("Save")
         ui.waitUntil(5_000) { request == null }
+    }
+
+    private fun pressCorner(text: String) {
+        ui.onNodeWithText(text).performSemanticsAction(SemanticsActions.OnClick)
+        waitOutADoubleTap()
     }
 
     protected fun insert(words: String) {

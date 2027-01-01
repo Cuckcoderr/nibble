@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import gzip
 import xml.etree.ElementTree as ET
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import BinaryIO
 
@@ -26,10 +28,34 @@ from .normalize import (
 )
 
 
-def _open_binary(path: Path) -> BinaryIO:
-    if path.suffix == ".gz":
-        return gzip.open(path, "rb")  # type: ignore[return-value]
-    return path.open("rb")
+MAX_XML_BYTES = 2 * 1024 * 1024 * 1024
+_HEAD_BYTES = 64 * 1024
+
+
+class _BoundedReader:
+    """Stops an archive that unpacks to more than the limit."""
+
+    def __init__(self, source: BinaryIO, max_bytes: int) -> None:
+        self._source = source
+        self._left = max_bytes
+
+    def read(self, size: int = -1) -> bytes:
+        data = self._source.read(self._left + 1 if size < 0 else min(size, self._left + 1))
+        self._left -= len(data)
+        if self._left < 0:
+            raise ValueError("The unpacked wordnet file is too large.")
+        return data
+
+
+@contextmanager
+def _open_xml(path: Path, max_bytes: int) -> Iterator[_BoundedReader]:
+    with gzip.open(path, "rb") if path.suffix == ".gz" else path.open("rb") as source:
+        # The real file names a DTD, which is never fetched. Entities it declares itself could grow without end.
+        head, root, _ = source.read(_HEAD_BYTES).partition(b"<LexicalResource")
+        if not root or b"<!ENTITY" in head:
+            raise ValueError("The file declares entities or is not a wordnet file.")
+        source.seek(0)
+        yield _BoundedReader(source, max_bytes)
 
 
 def _strip_ns(tag: str) -> str:
@@ -42,6 +68,7 @@ def parse_oewn_xml(
     path: Path,
     stats: BuildStats,
     max_senses_per_entry: int = MAX_SENSES_PER_ENTRY,
+    max_bytes: int = MAX_XML_BYTES,
 ) -> tuple[list[ParsedEntry], list[PendingRedirect]]:
     """Stream Open English Wordnet WN-LMF XML into normalized ParsedEntry objects.
 
@@ -52,7 +79,7 @@ def parse_oewn_xml(
     # Pass 1: stream Synset definitions, examples, and member lists
     synsets: dict[str, tuple[str, list[str], list[str]]] = {}  # synset_id -> (gloss, examples, member_sense_ids)
     # Also map sense_id -> synset_id and synset_id -> list of lemma strings in pass 2
-    with _open_binary(path) as fh:
+    with _open_xml(path, max_bytes) as fh:
         for _event, elem in ET.iterparse(fh, events=("end",)):
             tag = _strip_ns(elem.tag)
             if tag == "Synset":
@@ -81,7 +108,7 @@ def parse_oewn_xml(
     raw_entries: list[dict[str, object]] = []
     synset_lemmas: dict[str, list[str]] = {}
 
-    with _open_binary(path) as fh:
+    with _open_xml(path, max_bytes) as fh:
         for _event, elem in ET.iterparse(fh, events=("end",)):
             tag = _strip_ns(elem.tag)
             if tag == "LexicalEntry":

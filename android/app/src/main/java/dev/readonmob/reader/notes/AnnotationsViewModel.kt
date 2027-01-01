@@ -252,7 +252,7 @@ internal class AnnotationsViewModel private constructor(
         }
 
     fun flushNoteDraftInBackground(state: NoteEditorSessionState) {
-        if (!state.hasMeaningfulChanges) return
+        if (!state.draftIsBehind) return
         val earlier = lastFlush
         lastFlush = viewModelScope.launch {
             try {

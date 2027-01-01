@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 import tempfile
@@ -14,6 +15,7 @@ if str(TOOLS_DIR) not in sys.path:
 
 from dictbuild.builder import (
     build_sqlite_edition,
+    checked_sha256,
     sha256_file,
     unpack_packaged_edition,
     verify_sqlite_integrity,
@@ -202,6 +204,36 @@ class KaikkiConverterTests(unittest.TestCase):
             self.assertEqual(sha256_file(unpacked), m1["storage"]["uncompressedSha256"])
             verify_sqlite_integrity(unpacked, m1)
 
+    def test_unpack_refuses_other_folders_and_endless_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / "package"
+            stats = BuildStats()
+            entries, redirects = parse_kaikki_stream(FIXTURES / "kaikki_mini.jsonl", stats, profile="full")
+            manifest = build_sqlite_edition(entries, redirects, _sample_provenance("en-safe"), stats, package)
+            target = Path(tmp) / "unpacked.sqlite"
+            size = manifest["storage"]["uncompressedSizeBytes"]
+            with self.assertRaisesRegex(ValueError, "too large"):
+                unpack_packaged_edition(package, target, max_bytes=size - 1)
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["package"])
+            unpack_packaged_edition(package, target, max_bytes=size)
+
+            chunk = manifest["storage"]["chunks"][0]
+            outside = Path(tmp) / "outside.gz"
+            outside.write_bytes((package / chunk["file"]).read_bytes())
+            for name in ("../outside.gz", str(outside), "..\\outside.gz", "", ".."):
+                chunk["file"] = name
+                (package / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "file name"):
+                    unpack_packaged_edition(package, target)
+
+    def test_a_given_checksum_must_match_the_file(self) -> None:
+        source = FIXTURES / "kaikki_mini.jsonl"
+        actual = sha256_file(source)
+        self.assertEqual(checked_sha256(source, None), actual)
+        self.assertEqual(checked_sha256(source, actual.upper()), actual)
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            checked_sha256(source, "0" * 64)
+
 
 class OewnConverterTests(unittest.TestCase):
     def test_oewn_streaming_conversion_into_shared_schema(self) -> None:
@@ -232,6 +264,25 @@ class OewnConverterTests(unittest.TestCase):
 
                 wb = dic.lookup("well being")
                 self.assertEqual(wb[0].headword, "well-being")
+
+    def test_refuses_entities_and_endless_archives_but_not_a_doctype(self) -> None:
+        plain = (FIXTURES / "oewn_mini.xml").read_text(encoding="utf-8")
+        start = plain.index("<LexicalResource")
+        doctype = '<!DOCTYPE LexicalResource SYSTEM "http://example.org/WN-LMF.dtd">\n'
+        entity = '<!DOCTYPE LexicalResource [<!ENTITY a "aaaa">]>\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "wordnet.xml"
+            source.write_text(plain[:start] + doctype + plain[start:], encoding="utf-8")
+            entries, _ = parse_oewn_xml(source, BuildStats())
+            self.assertTrue(entries)
+            source.write_text(plain[:start] + entity + plain[start:], encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "entities"):
+                parse_oewn_xml(source, BuildStats())
+            packed = Path(tmp) / "wordnet.xml.gz"
+            packed.write_bytes(gzip.compress(plain.encode()))
+            self.assertTrue(parse_oewn_xml(packed, BuildStats())[0])
+            with self.assertRaisesRegex(ValueError, "too large"):
+                parse_oewn_xml(packed, BuildStats(), max_bytes=1000)
 
 
 if __name__ == "__main__":

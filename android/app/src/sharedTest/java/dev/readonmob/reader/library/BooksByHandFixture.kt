@@ -49,6 +49,12 @@ internal abstract class BooksByHandFixture {
     }
 
     protected fun place(book: Int) = rule.onAllNodes(hasContentDescription(titles[book], substring = true)).fetchSemanticsNodes().first().boundsInRoot
+    /** The database has a new order before the screen does, so a test that touches a book next waits for this too. */
+    protected fun standsBefore(first: Int, second: Int): Boolean {
+        val (one, two) = listOf(first, second).map { rule.onAllNodes(hasContentDescription(titles[it], substring = true)).fetchSemanticsNodes().firstOrNull()?.boundsInRoot }
+        return one != null && two != null && one.left < two.left
+    }
+
     protected fun order() = runBlocking { app.database.readerDao().shelfBooks(shelf).map { row -> books.indexOf(row.bookId) } }
 
     /** Holds a book at [grip] of its width and carries it by [x] and [y] dp. */

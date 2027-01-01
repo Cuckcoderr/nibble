@@ -45,11 +45,11 @@ internal class BookOrderTest : BooksByHandFixture() {
             app.database.shelfPlacementDao().move(books.drop(2).map { BookMove(it, shelf) }, null, null)
             app.database.invalidationTracker.refreshAsync()
         }
-        rule.waitUntil("two books", 5_000) { order() == listOf(0, 1) }
+        rule.waitUntil("two books", 5_000) { order() == listOf(0, 1) && standsBefore(0, 1) }
         rule.waitForIdle()
         val step = (place(1).left - place(0).left) / rule.density.density
         carry(0, step, -24f, grip = 0.1f)
-        rule.waitUntil("the first book went to the end", 5_000) { order() == listOf(1, 0) }
+        rule.waitUntil("the first book went to the end", 5_000) { order() == listOf(1, 0) && standsBefore(1, 0) }
         rule.waitForIdle()
         carry(0, -step, -24f)
         rule.waitUntil("and back", 5_000) { order() == listOf(0, 1) }
@@ -67,7 +67,7 @@ internal class BookOrderTest : BooksByHandFixture() {
         carry(two, -(place(two).left - first.left) / rule.density.density, -24f) {
             assertTrue("The first book moves aside: ${place(one)}", place(one).left > first.left + 40f)
         }
-        rule.waitUntil("the new order", 5_000) { finished().take(2) == listOf(two, one) }
+        rule.waitUntil("the new order", 5_000) { finished().take(2) == listOf(two, one) && standsBefore(two, one) }
         rule.waitForIdle()
         assertEquals("In first place", first.left, place(two).left, 2f)
         rule.onNodeWithText("Undo").performClick()

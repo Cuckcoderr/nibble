@@ -8,6 +8,7 @@ import dev.readonmob.reader.data.JournalEntryEntity
 import dev.readonmob.reader.data.JournalSectionEntity
 import dev.readonmob.reader.data.NoteCategoryEntity
 import dev.readonmob.reader.data.NoteEntity
+import dev.readonmob.reader.data.ProgressDao
 import dev.readonmob.reader.data.ReadWordRangeEntity
 import dev.readonmob.reader.data.ReadingActivityDayEntity
 import dev.readonmob.reader.data.ReadingRunEntity
@@ -376,7 +377,8 @@ internal object BackupManifestCodec {
             val dayEpoch = o.getLong("dayEpoch")
             val activeMillis = o.getLong("activeMillis")
             val creditedWords = o.getInt("creditedWords")
-            if (!dayEpochs.add(dayEpoch) || activeMillis < 0L || creditedWords < 0) {
+            val isDay = dayEpoch in ProgressDao.MIN_EPOCH_DAY..ProgressDao.MAX_EPOCH_DAY
+            if (!isDay || !dayEpochs.add(dayEpoch) || activeMillis < 0L || creditedWords < 0) {
                 throw BackupFormatException("Invalid reading activity day: $dayEpoch")
             }
             ReadingActivityDayEntity(dayEpoch, activeMillis, creditedWords)

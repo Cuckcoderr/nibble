@@ -5,10 +5,14 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import dev.readonmob.reader.AndroidHostTest
 import java.io.ByteArrayOutputStream
+import java.io.DataOutputStream
 import java.io.File
+import java.nio.ByteBuffer
 import java.nio.file.Files
 import java.util.zip.CRC32
+import java.util.zip.DeflaterOutputStream
 import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -121,6 +125,44 @@ class LargeCoversRobolectricTest {
         assertFalse(LargeCovers.prepare(small, 800) { 1024L })
         assertFalse(large.exists())
         assertTrue(LargeCovers.prepare(small, 800) { Long.MAX_VALUE })
+    }
+
+    @Test
+    fun aCoverOverTheLimitsOfOtherPicturesIsLeftOut() = runBlocking {
+        val covers = mapOf(
+            "Too many pixels" to grayPng(8001, 8001),
+            "Too many bytes" to grayPng(600, 900, extraBytes = 33 * 1024 * 1024),
+        )
+        covers.forEach { (why, cover) ->
+            book(cover)
+            large.delete()
+            assertFalse(why, LargeCovers.prepare(small, 800))
+            ZipFile(File(folder, "book.epub")).use { CoverThumbnail.write(it, "OPS/cover.png", small) }
+            assertFalse(why, small.exists())
+        }
+        book(grayPng(8000, 8000))
+        ZipFile(File(folder, "book.epub")).use { CoverThumbnail.write(it, "OPS/cover.png", small) }
+        assertTrue("A cover at the limit still shows", small.exists())
+    }
+
+    /** A gray picture of one bit a pixel, with [extraBytes] of a note before the picture itself. */
+    private fun grayPng(width: Int, height: Int, extraBytes: Int = 0): ByteArray {
+        val out = ByteArrayOutputStream()
+        val data = DataOutputStream(out)
+        fun chunk(name: String, bytes: ByteArray) {
+            data.writeInt(bytes.size)
+            val named = name.toByteArray() + bytes
+            data.write(named)
+            data.writeInt(CRC32().apply { update(named) }.value.toInt())
+        }
+        data.writeLong(-0x76afb1b8f2f5e5f6L)
+        chunk("IHDR", ByteBuffer.allocate(13).putInt(width).putInt(height).put(1).array())
+        if (extraBytes > 0) chunk("teXt", ByteArray(extraBytes))
+        val pixels = ByteArrayOutputStream()
+        DeflaterOutputStream(pixels).use { it.write(ByteArray((width + 7) / 8 * height + height)) }
+        chunk("IDAT", pixels.toByteArray())
+        chunk("IEND", ByteArray(0))
+        return out.toByteArray()
     }
 
     private fun size(file: File): Pair<Int, Int> {

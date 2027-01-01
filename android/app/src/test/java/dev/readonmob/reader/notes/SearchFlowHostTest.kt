@@ -1,6 +1,5 @@
 package dev.readonmob.reader.notes
 
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -26,7 +25,7 @@ internal class SearchFlowHostTest : SearchFlowFixture() {
         waitFor("is out.")
         runBlocking { dao.deleteNote(NOTE) }
         waitFor("is out.", there = false)
-        compose.onNode(hasText("My own $WORD.")).assertExists()
+        waitFor("My own $WORD.")
     }
 
     @Test
@@ -57,7 +56,7 @@ internal class SearchFlowHostTest : SearchFlowFixture() {
     @Test
     fun wordsFromBeforeAreSearchedAtOnce() {
         show(SavedStateHandle(mapOf("search_query" to WORD)), type = false)
-        compose.onNode(hasText("My own $WORD.")).assertExists()
+        waitFor("My own $WORD.")
         runBlocking { dao.updateNote(checkNotNull(dao.note(NOTE)).copy(body = "The $WORD is out.")) }
         waitFor("is out.")
     }

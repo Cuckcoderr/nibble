@@ -16,6 +16,7 @@ from .normalize import DEFAULT_MAX_LINE_BYTES, DEFAULT_MAX_REDIRECT_DEPTH, fold_
 from .schema import create_database, finalize_database, write_edition_meta
 
 DEFAULT_CHUNK_SIZE_BYTES = 18 * 1024 * 1024  # 18 MiB ceiling, safely under Git's 50 MB file cap
+MAX_UNPACKED_BYTES = 2 * 1024 * 1024 * 1024
 
 CC_BY_SA_4_0_SUMMARY = """Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 Canonical license URL: https://creativecommons.org/licenses/by-sa/4.0/legalcode
@@ -426,44 +427,60 @@ def split_file_into_chunks(src: Path, chunk_size_bytes: int) -> list[dict[str, A
     return chunks
 
 
-def unpack_packaged_edition(package_dir: Path, destination_sqlite: Path) -> Path:
-    """Verify manifest checksums and unpack single or chunked gzipped SQLite edition."""
+def checked_sha256(path: Path, expected: str | None) -> str:
+    """Hash a source file, and refuse it when it is not the file that the caller expects."""
+    actual = sha256_file(path)
+    if expected and expected.strip().lower() != actual:
+        raise ValueError(f"The checksum of {path.name} is {actual}, not {expected}.")
+    return actual
+
+
+def unpack_packaged_edition(package_dir: Path, destination_sqlite: Path, max_bytes: int = MAX_UNPACKED_BYTES) -> Path:
+    """Verify manifest checksums and unpack single or chunked gzipped SQLite edition.
+
+    A package may come from someone else, so its file names must stay in its own folder and its size is limited.
+    """
     manifest = json.loads((package_dir / "manifest.json").read_text(encoding="utf-8"))
     storage = manifest["storage"]
     chunks = storage.get("chunks") or []
     if not chunks:
         raise ValueError("Manifest contains no packaged chunks.")
 
+    for chunk in chunks:
+        name = chunk["file"]
+        if not name or name in {".", ".."} or any(mark in name for mark in "/\\:"):
+            raise ValueError(f"Invalid chunk file name: {name!r}")
+
     combined_hash = hashlib.sha256()
     compressed_tmp = destination_sqlite.with_suffix(".sqlite.gz.tmp")
+    sqlite_tmp = destination_sqlite.with_suffix(".sqlite.tmp")
     destination_sqlite.parent.mkdir(parents=True, exist_ok=True)
-    with compressed_tmp.open("wb") as fout:
-        for chunk in chunks:
-            chunk_path = package_dir / chunk["file"]
-            data = chunk_path.read_bytes()
-            actual_chunk_sha = hashlib.sha256(data).hexdigest()
-            if actual_chunk_sha != chunk["sha256"]:
-                raise ValueError(f"Chunk checksum mismatch for {chunk['file']}")
-            fout.write(data)
-            combined_hash.update(data)
+    try:
+        with compressed_tmp.open("wb") as fout:
+            for chunk in chunks:
+                data = (package_dir / chunk["file"]).read_bytes()
+                if hashlib.sha256(data).hexdigest() != chunk["sha256"]:
+                    raise ValueError(f"Chunk checksum mismatch for {chunk['file']}")
+                fout.write(data)
+                combined_hash.update(data)
+        if combined_hash.hexdigest() != storage["compressedSha256"]:
+            raise ValueError("Combined compressed archive checksum mismatch.")
 
-    if combined_hash.hexdigest() != storage["compressedSha256"]:
+        uncompressed_hash = hashlib.sha256()
+        written = 0
+        with gzip.open(compressed_tmp, "rb") as gz_in, sqlite_tmp.open("wb") as sqlite_out:
+            while block := gz_in.read(1024 * 1024):
+                written += len(block)
+                if written > max_bytes:
+                    raise ValueError(f"The unpacked dictionary is too large: more than {max_bytes} bytes.")
+                sqlite_out.write(block)
+                uncompressed_hash.update(block)
+        if uncompressed_hash.hexdigest() != storage["uncompressedSha256"]:
+            raise ValueError("Uncompressed SQLite checksum mismatch.")
+        sqlite_tmp.replace(destination_sqlite)
+    finally:
         compressed_tmp.unlink(missing_ok=True)
-        raise ValueError("Combined compressed archive checksum mismatch.")
-
-    uncompressed_hash = hashlib.sha256()
-    with gzip.open(compressed_tmp, "rb") as gz_in, destination_sqlite.open("wb") as sqlite_out:
-        while True:
-            block = gz_in.read(1024 * 1024)
-            if not block:
-                break
-            sqlite_out.write(block)
-            uncompressed_hash.update(block)
-    compressed_tmp.unlink(missing_ok=True)
-
-    if uncompressed_hash.hexdigest() != storage["uncompressedSha256"]:
-        destination_sqlite.unlink(missing_ok=True)
-        raise ValueError("Uncompressed SQLite checksum mismatch.")
+        sqlite_tmp.unlink(missing_ok=True)
 
     return destination_sqlite
 

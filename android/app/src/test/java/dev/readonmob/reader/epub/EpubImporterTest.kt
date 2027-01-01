@@ -13,6 +13,7 @@ import dev.readonmob.reader.writeEpub
 import dev.readonmob.reader.xhtmlDoc
 import java.io.File
 import java.util.UUID
+import java.util.zip.ZipFile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
@@ -187,6 +188,30 @@ class EpubImporterTest {
         val book = dao.observeBooks().first().single()
         val index = JSONObject(File(importer.indexDirectory(book.id), "index.json").readText())
         assertEquals("Prologue", index.getJSONArray("sections").getJSONObject(0).getString("title"))
+    }
+
+    @Test
+    fun aBookMayRepeatAChapterButNotWithoutEnd() = runBlocking {
+        fun repeating(times: Int) = writeEpub(
+            directory,
+            "repeats-$times.epub",
+            epubPackageXml(
+                title = "Refrain",
+                manifest = """<item id="one" href="one.xhtml" media-type="application/xhtml+xml"/>""",
+                spine = """<itemref idref="one"/>""".repeat(times),
+            ),
+            mapOf("OPS/one.xhtml" to xhtmlDoc("<p>One two three.</p>")),
+        )
+        val chapterBytes = xhtmlDoc("<p>One two three.</p>").size
+        suspend fun words(times: Int, mostText: Long): Int = ZipFile(repeating(times)).use { zip ->
+            val index = File(directory, "index-$times").apply { mkdirs() }
+            EpubIndexer.build(zip, EpubPackageParser.readPackage(zip), index, mostText) { _, _ -> }
+        }
+        assertEquals(9, words(3, mostText = 3L * chapterBytes))
+        assertTrue(runCatching { words(4, mostText = 3L * chapterBytes) }.exceptionOrNull() is UnsupportedEpubException)
+
+        val endless = runCatching { ZipFile(repeating(50_001)).use { EpubPackageParser.readPackage(it) } }
+        assertTrue(endless.exceptionOrNull() is UnsupportedEpubException)
     }
 
     private fun sampleTextEpub(): File = writeEpub(

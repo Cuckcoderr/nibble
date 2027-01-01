@@ -621,6 +621,42 @@ class OptionalDictionaryStoreJvmTest {
         }
     }
 
+    @Test
+    fun aDictionaryThatWouldFillTheMemoryIsRefused() = runBlocking {
+        val dict = OfflineDictionary(
+            context = context,
+            packsDirectory = File(tempDir, "dicts"),
+            assetSource = buildBuiltInBundle("en-builtin-v1").assetSource,
+            availableSpaceProvider = { 1024L * 1024L * 1024L },
+        )
+        fun changed(name: String, vararg changes: String): Uri {
+            val file = spanishEdition("$name.sqlite", "Spanish", "Lantern.")
+            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db -> changes.forEach(db::execSQL) }
+            return Uri.fromFile(file)
+        }
+        val many = "WITH RECURSIVE n(i) AS (SELECT 2 UNION ALL SELECT i + 1 FROM n WHERE i < 40000)"
+        try {
+            val refused = mapOf(
+                "facts" to changed("facts", "INSERT INTO edition_meta $many SELECT 'fact' || i, printf('%.*c', 100, 'a') FROM n;"),
+                "made-up column" to changed("made", "ALTER TABLE senses ADD COLUMN more TEXT AS (printf('%.*c', 1000, gloss));"),
+                "virtual table" to changed("virtual", "DROP TABLE entry_relations;", "CREATE VIRTUAL TABLE entry_relations USING fts4(entry_id, relation_type, target_word, relation_order);"),
+            )
+            refused.forEach { (why, uri) -> assertNotNull(why, runCatching { dict.importEdition(uri) }.exceptionOrNull()) }
+
+            dict.importEdition(
+                changed(
+                    "senses",
+                    "INSERT INTO senses(id, entry_id, sense_order, gloss) $many SELECT i, 1, i, printf('%.*c', 200, 'a') FROM n;",
+                ),
+            )
+            val found = dict.lookupDetailed("farol")
+            assertTrue(found.results.isEmpty())
+            assertTrue(found.errors.toString(), found.errors.containsKey("es-cancel"))
+        } finally {
+            dict.close()
+        }
+    }
+
     private fun spanishEdition(fileName: String, displayName: String, gloss: String): File = buildSqliteEdition(
         target = File(tempDir, fileName),
         editionId = "es-cancel",

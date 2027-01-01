@@ -281,13 +281,19 @@ internal class LibraryViewModel private constructor(
         completionFeedback.value = null
     }
 
-    private val mutablePlacing = MutableStateFlow(Placing())
+    /** The page to move a book comes back after Android ended the app, and then it still knows the move. */
+    private val mutablePlacing = MutableStateFlow(
+        Placing(savedState.get<ArrayList<String?>>(KEY_MOVED)?.let { (shelf, book, before, wasAt) -> ShelfPlacement(shelf!!, book!!, before, wasAt?.toInt()) }),
+    )
     val placing: StateFlow<Placing> = mutablePlacing.asStateFlow()
     private var placingNow = false
     private var placingVisit = 0
 
-    /** Puts a finished book in front of another on one shelf, or at its end. A second tap while the first is saved does nothing. */
-    fun placeBook(bookId: String, target: PlaceTarget) {
+    /**
+     * Puts a finished book in front of another on one shelf, or at its end. A second tap while the first is saved does nothing.
+     * Only the page for [moving] a book comes back after Android ended the app, so only its move is kept for that.
+     */
+    fun placeBook(bookId: String, target: PlaceTarget, moving: Boolean = false) {
         if (placingNow || mutablePlacing.value.placed?.bookId == bookId) return
         placingNow = true
         val visit = placingVisit
@@ -297,7 +303,10 @@ internal class LibraryViewModel private constructor(
                 placed = placements.place(target.shelfId, bookId, target.before)
             } finally {
                 // The reader can leave before the answer. The next visit then starts empty.
-                if (visit == placingVisit) mutablePlacing.value = Placing(placed, missed = placed == null)
+                if (visit == placingVisit) {
+                    mutablePlacing.value = Placing(placed, missed = placed == null)
+                    savedState[KEY_MOVED] = placed?.takeIf { moving }?.run { arrayListOf(shelfId, bookId, before, wasAt?.toString()) }
+                }
                 placingNow = false
             }
         }
@@ -311,6 +320,7 @@ internal class LibraryViewModel private constructor(
             try {
                 placements.undo(placed)
                 mutablePlacing.value = Placing()
+                savedState[KEY_MOVED] = null
             } finally {
                 placingNow = false
             }
@@ -320,6 +330,7 @@ internal class LibraryViewModel private constructor(
     fun endPlacing() {
         placingVisit++
         mutablePlacing.value = Placing()
+        savedState[KEY_MOVED] = null
     }
 
     /** How the last finished reading of a book went. Null when it cannot be read, and the page then shows only the book. */
@@ -347,6 +358,7 @@ internal class LibraryViewModel private constructor(
     internal companion object {
         private const val KEY_SELECTED_BOOK = "selected_book"
         private const val KEY_LAST_OPENED_BOOK = "last_opened_book"
+        private const val KEY_MOVED = "moved_book"
 
         fun createForTest(
             application: Application,

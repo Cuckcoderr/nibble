@@ -359,6 +359,34 @@ class ReaderHighlightControllerJvmTest {
     }
 
     /** The book's own category with this color. */
+    /** The question stayed open while the old mark went away in Notes. Change then failed and saved nothing. */
+    @Test
+    fun agreeingAfterTheOldMarkIsGoneStillMarksTheWords() = runTest {
+        seedBook()
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val scope = TestScope(dispatcher)
+        val controller = ReaderHighlightController(
+            bookId, scope, annotationStore, mutationStore, categoryStore, { bookSource }, ioDispatcher = dispatcher,
+        )
+        try {
+            controller.mark(category(HighlightMarker.SAGE), checkNotNull(bookSource.wholeWords(0, WordRange(1, 3))))
+            scope.advanceUntilIdle()
+            controller.mark(category(HighlightMarker.ROSE), checkNotNull(bookSource.wholeWords(0, WordRange(2, 5))))
+            scope.advanceUntilIdle()
+            assertNotNull(controller.state.value.pendingOverlap)
+            mutationStore.removeHighlight(controller.state.value.highlights.single().id)
+
+            controller.confirmOverlap()
+            scope.advanceUntilIdle()
+
+            assertNull(controller.state.value.saveFailure)
+            assertNull(controller.state.value.pendingOverlap)
+            assertEquals(listOf(HighlightMarker.ROSE.id to 2), controller.state.value.highlights.map { it.markerId to it.startWord })
+        } finally {
+            controller.dispose()
+        }
+    }
+
     private suspend fun category(color: HighlightMarker): BookCategory = categoryStore.forBook(bookId).first { it.color == color }
 
     private suspend fun seedBook() {

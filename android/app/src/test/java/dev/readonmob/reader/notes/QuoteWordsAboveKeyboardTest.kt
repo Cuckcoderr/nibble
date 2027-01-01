@@ -36,6 +36,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -66,8 +67,7 @@ class QuoteWordsAboveKeyboardTest {
     private var keyboardTop = 0.dp
 
     /** The panel with the words, an open keyboard below it and one typed change. */
-    private fun editWords(window: DpSize? = null, fontScale: Float = 1f) {
-        val keyboardHeight = 290.dp
+    private fun editWords(window: DpSize? = null, fontScale: Float = 1f, keyboardHeight: Dp = 290.dp) {
         var arrived = false
         ui.setContent {
             val phone = @Composable {
@@ -110,6 +110,24 @@ class QuoteWordsAboveKeyboardTest {
         ui.onNodeWithText("Done").performClick()
         ui.waitForIdle()
         assertTrue(draft.draftExcerpt, "Until dawn." in draft.draftExcerpt)
+    }
+
+    /** Done once covered the start of Cancel for the left hand, after the keyboard was closed. */
+    @Test
+    fun doneCoversNoPartOfCancelWithoutAKeyboard() {
+        editWords(keyboardHeight = 0.dp)
+
+        for (left in listOf(false, true)) {
+            leftHanded = left
+            ui.waitForIdle()
+            val done = ui.onNodeWithText("Done").getUnclippedBoundsInRoot()
+            val cancel = ui.onNodeWithText("Cancel").getUnclippedBoundsInRoot()
+            val free = if (left) cancel.left >= done.right else cancel.right <= done.left
+            assertTrue("Cancel is at ${cancel.left} to ${cancel.right} and Done at ${done.left} to ${done.right}", free)
+            // Cancel stands at the edge of the field, as it does with the keyboard.
+            val field = ui.onNodeWithTag(QUOTE_EXCERPT_EDITOR_TAG).getUnclippedBoundsInRoot()
+            if (left) assertEquals(field.right.value, cancel.right.value, 1f) else assertEquals(field.left.value, cancel.left.value, 1f)
+        }
     }
 
     @Test
