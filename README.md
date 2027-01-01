@@ -3,6 +3,11 @@
 Nibble is a free EPUB reader for Android. It works offline, needs no account
 and keeps your books and notes on your phone.
 
+
+https://github.com/user-attachments/assets/fd89f2a5-1313-4309-b15f-19920a0135d2
+
+
+install the latest release https://github.com/Cuckcoderr/nibble/releases
 ## What it does
 
 - Opens at the passage where you stopped.
