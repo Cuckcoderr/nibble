@@ -124,6 +124,9 @@ class QuoteWordsAboveKeyboardTest {
             val cancel = ui.onNodeWithText("Cancel").getUnclippedBoundsInRoot()
             val free = if (left) cancel.left >= done.right else cancel.right <= done.left
             assertTrue("Cancel is at ${cancel.left} to ${cancel.right} and Done at ${done.left} to ${done.right}", free)
+            // Cancel stands at the edge of the field, as it does with the keyboard.
+            val field = ui.onNodeWithTag(QUOTE_EXCERPT_EDITOR_TAG).getUnclippedBoundsInRoot()
+            if (left) assertEquals(field.right.value, cancel.right.value, 1f) else assertEquals(field.left.value, cancel.left.value, 1f)
         }
     }
 

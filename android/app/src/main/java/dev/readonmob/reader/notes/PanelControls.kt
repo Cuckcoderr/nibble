@@ -155,7 +155,8 @@ internal fun BesideCorner(modifier: Modifier = Modifier, content: @Composable ()
 
 /**
  * The last rows of a panel that has a text field. The keyboard makes the panel longer than its room, and the rows then scroll
- * under the glass button. They keep free of its side only while the keyboard is open.
+ * under the glass button. They keep free of its side only while the keyboard is open. They always take the whole width, so a
+ * control at the far edge stays there.
  */
 @Composable
 internal fun RowsAboveKeyboard(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
@@ -163,7 +164,7 @@ internal fun RowsAboveKeyboard(spacing: Dp, content: @Composable ColumnScope.() 
     val corner = if (keyboard) (CORNER_WIDTH + 8).dp - PANEL_SPACE else 0.dp
     val leftHanded = LocalLeftHanded.current
     Column(
-        Modifier.absolutePadding(left = if (leftHanded) corner else 0.dp, right = if (leftHanded) 0.dp else corner),
+        Modifier.fillMaxWidth().absolutePadding(left = if (leftHanded) corner else 0.dp, right = if (leftHanded) 0.dp else corner),
         verticalArrangement = Arrangement.spacedBy(spacing),
         content = content,
     )
