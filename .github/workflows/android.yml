@@ -1,10 +1,9 @@
-# Not in use yet. The same checks run on a PC with
-# scripts/ready.sh NAME before a merge and scripts/ready.sh NAME ci after it.
+# A pull request gets one job without an emulator, to use few minutes. The five reader journeys
+# run on a PC with scripts/check.sh smoke before a merge, and here only for a release.
 name: Android
 on:
   pull_request:
   push:
-    branches: [main]
     tags: ['v*']
 
 permissions:
@@ -24,15 +23,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/android
       - run: python3 scripts/checks/format_sources.py
-      - name: Fast Kotlin tests
-        run: android/gradlew -p android :app:testDebugUnitTest -PfastHost=true
-      - name: Android lint and complete host suite
+      - name: Android lint and all PC tests
         run: android/gradlew -p android :app:lintDebug :app:testDebugUnitTest
       - name: Say why a test failed
         if: failure()
         run: grep -rhE -A40 '<failure|Exception in thread' android/app/build/test-results/testDebugUnitTest | cut -c1-300 | head -300 || true
 
   journeys:
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -61,6 +59,11 @@ jobs:
         with:
           path: ${{ steps.device.outputs.image }}
           key: reader-api35-google-x86_64-v1
+      # The emulator wants 7.4 GB free and does not start with less. These tools are not used here.
+      - name: Make room for the emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
       - name: Five reader journeys
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
@@ -69,8 +72,6 @@ jobs:
           arch: x86_64
           profile: pixel_6
           avd-name: reader
-          # The usual 6 GB do not fit on GitHub's computer, and the emulator then never starts.
-          disk-size: 4096M
           emulator-port: 5554
           disable-animations: true
           emulator-options: -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on

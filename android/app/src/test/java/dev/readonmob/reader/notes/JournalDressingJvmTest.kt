@@ -1,6 +1,7 @@
 package dev.readonmob.reader.notes
 
 import android.os.Looper
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import dev.readonmob.reader.AndroidHostTest
@@ -244,6 +245,31 @@ class JournalDressingJvmTest {
             until("said on the Journal") { model.problem != null }
             assertEquals("The book is still there, so only the change was not saved", JournalProblem.NOT_SAVED, model.problem)
         }
+    }
+
+    /** A new book exists only on its page until Done, so its name and color once went away with the app. */
+    @Test
+    fun aNewBookComesBackAfterAndroidEndsTheApp() {
+        val saved = SavedStateHandle()
+        fun start() = JournalViewModel(app, saved).also { model -> until("loaded") { model.coverLoaded } }
+        val first = start()
+        first.newBook("Journal", thenWrite = true)
+        until("open") { first.dressing != null }
+        first.choose { it.copy(cloth = "sand") }
+        first.rename("Long days")
+
+        val again = start()
+        val session = checkNotNull(again.dressing)
+        assertEquals(listOf("Long days", "sand", true), listOf(session.name, session.look.cloth, session.thenWrite))
+        again.finishDressing()
+        until("made") { books().isNotEmpty() && again.dressing == null }
+        with(books().single()) { assertEquals(listOf("Long days", "sand"), listOf(section.title, look.cloth)) }
+        assertNull("A made book is not on the page again", start().dressing)
+
+        again.newBook("Trips", thenWrite = false)
+        until("open again") { again.dressing != null }
+        again.leaveDressing()
+        assertNull("The cross makes no book", start().dressing)
     }
 
     @Test

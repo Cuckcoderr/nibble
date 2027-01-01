@@ -36,6 +36,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -44,6 +45,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,8 +80,10 @@ import dev.readonmob.reader.text.ClosePageBar
 import dev.readonmob.reader.text.besideSideBars
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** The panel starts here in the approved picture, 14 under the passage. */
 private val PASSAGE_HEIGHT = 190.dp
@@ -88,6 +92,9 @@ private const val PANEL_EXIT_MS = 150
 
 private val PANEL_TOP = 312.dp
 private const val LOW_WINDOW = 480
+
+/** How long the place in an answer waits for that answer after a turn of the phone. */
+private const val ANSWER_COMES_MS = 1_000L
 
 /**
  * The meaning of a word in a panel. In the reader, [passage] stays above the panel under [title], and it reports a tapped
@@ -305,7 +312,17 @@ private fun LookupPanel(
         val room = maxHeight
         val glass = rememberBehindGlass(MaterialTheme.colorScheme.surfaceContainer)
         val scroll = rememberScrollState()
-        LaunchedEffect(key) { scroll.scrollTo(0) }
+        var place by rememberSaveable(key) { mutableIntStateOf(0) }
+        LaunchedEffect(key) {
+            val before = place
+            scroll.scrollTo(0)
+            if (before > 0) {
+                // After a turn of the phone the answer comes again. It can be shorter than before, so this does not wait for ever.
+                withTimeoutOrNull(ANSWER_COMES_MS) { snapshotFlow { scroll.maxValue }.first { it in before until Int.MAX_VALUE } }
+                if (scroll.value == 0) scroll.scrollTo(before)
+            }
+            snapshotFlow { scroll.value }.collect { place = it }
+        }
         // The words stand beside a bar, so only the rest of the corner covers room beside them.
         val bars = WindowInsets.navigationBars
         val direction = LocalLayoutDirection.current

@@ -94,6 +94,19 @@ internal class HardcoverPainter(
     private val random = Random(seed)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
+    /**
+     * Gray, a little flatter and lighter, for the part after the saved place. Each painter has its own: Android makes the inside
+     * of a filter at its first use without a lock, and two painters that shared one closed the app.
+     */
+    private val unread = ColorMatrixColorFilter(
+        ColorMatrix().apply {
+            setSaturation(0f)
+            val gain = 0.82f * 1.16f
+            val lift = (0.5f - 0.5f * 0.82f) * 255 * 1.16f
+            postConcat(ColorMatrix(floatArrayOf(gain, 0f, 0f, 0f, lift, 0f, gain, 0f, 0f, lift, 0f, 0f, gain, 0f, lift, 0f, 0f, 0f, 1f, 0f)))
+        },
+    )
+
     fun draw(cover: Bitmap?, cloth: ClothWords?): HardcoverDrawing {
         val left = ceil(if (dark) 3 * density else 12 * u).toInt()
         val top = ceil(if (dark) 3 * density else 6 * u).toInt()
@@ -220,7 +233,7 @@ internal class HardcoverPainter(
     private fun face(canvas: Canvas, cover: Bitmap?, cloth: ClothWords?, read: Boolean) {
         if (cover != null) {
             paint.color = Color.BLACK
-            paint.colorFilter = if (read) null else UNREAD
+            paint.colorFilter = if (read) null else unread
             canvas.drawBitmap(cover, null, RectF(0f, 0f, w, h), paint)
             paint.colorFilter = null
         } else if (blank) {
@@ -376,15 +389,5 @@ internal class HardcoverPainter(
     private companion object {
         const val SMALLEST_AUTHOR = 5f
         val LINE_WIDTHS = listOf(0.6f, 0.8f, 1.1f)
-
-        /** Gray, a little flatter and lighter, for the part after the saved place. */
-        val UNREAD = ColorMatrixColorFilter(
-            ColorMatrix().apply {
-                setSaturation(0f)
-                val gain = 0.82f * 1.16f
-                val lift = (0.5f - 0.5f * 0.82f) * 255 * 1.16f
-                postConcat(ColorMatrix(floatArrayOf(gain, 0f, 0f, 0f, lift, 0f, gain, 0f, 0f, lift, 0f, 0f, gain, 0f, lift, 0f, 0f, 0f, 1f, 0f)))
-            },
-        )
     }
 }

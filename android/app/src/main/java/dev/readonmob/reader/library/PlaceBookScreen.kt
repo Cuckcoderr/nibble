@@ -148,7 +148,7 @@ internal fun MoveBookOnShelf(library: LibraryViewModel, shelfId: String, bookId:
     val shelf = (state as? LibraryUiState.Ready)?.let { ready -> ready.copy(shelves = ready.shelves.filter { it.shelf.id == shelfId }) }
     val actions = PlacingActions(
         coverFile = coverFile,
-        onPlace = { library.placeBook(bookId, it) },
+        onPlace = { library.placeBook(bookId, it, moving = true) },
         onUndo = library::undoPlacing,
         onCreateShelf = {},
         onLeave = { library.endPlacing(); onLeave() },

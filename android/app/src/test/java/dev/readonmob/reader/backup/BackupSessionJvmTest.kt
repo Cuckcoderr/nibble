@@ -19,6 +19,8 @@ import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -46,6 +48,7 @@ class BackupSessionJvmTest {
     private lateinit var database: ReaderDatabase
     private lateinit var manager: LocalBackupManager
     private lateinit var documents: Documents
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val prefs by lazy { context.getSharedPreferences("session-${dir.name}", 0) }
 
     /** The other app that holds the file of a copy. */
@@ -108,6 +111,8 @@ class BackupSessionJvmTest {
 
     @After
     fun tearDown() {
+        // A restore counts the books again after its result. That must not meet a closed database.
+        runBlocking { scope.coroutineContext.job.cancelAndJoin() }
         database.close(); dir.deleteRecursively()
     }
 
@@ -115,7 +120,7 @@ class BackupSessionJvmTest {
     private val note = UUID.randomUUID().toString()
     private fun document(name: String) = Uri.parse("content://test.documents/$name")
     private fun session(db: ReaderDatabase = database) =
-        BackupSession(context, db, manager, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        BackupSession(context, db, manager, scope)
     private fun until(what: String, happened: () -> Boolean) {
         val end = System.currentTimeMillis() + 10_000
         while (!happened()) { check(System.currentTimeMillis() < end) { "Never: $what" }; Thread.sleep(10) }

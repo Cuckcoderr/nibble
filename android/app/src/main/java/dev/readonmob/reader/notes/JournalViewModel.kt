@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.TextRange
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import dev.readonmob.reader.R
 import dev.readonmob.reader.ReaderApplication
@@ -63,7 +64,10 @@ internal class JournalEditor(val record: WritingDraftRecord) {
     )
 }
 
-internal class JournalViewModel(application: Application) : AndroidViewModel(application) {
+internal class JournalViewModel @JvmOverloads constructor(
+    application: Application,
+    private val saved: SavedStateHandle = SavedStateHandle(),
+) : AndroidViewModel(application) {
     private val app = application as ReaderApplication
     private val prefs = app.readerPreferences
     private val store = JournalStore(app.database)
@@ -87,7 +91,7 @@ internal class JournalViewModel(application: Application) : AndroidViewModel(app
     private var books = emptyList<JournalBook>()
     var bookLooks by mutableStateOf<Map<String, JournalLook>>(emptyMap())
         private set
-    var dressing by mutableStateOf<JournalDressing?>(null)
+    var dressing by mutableStateOf(saved.get<ArrayList<String>>(NEW_BOOK)?.let(JournalDressing::from))
         private set
     var coverLoaded by mutableStateOf(false)
         private set
@@ -113,7 +117,7 @@ internal class JournalViewModel(application: Application) : AndroidViewModel(app
 
     /** Opens the wheel for a book that does not exist yet. Done makes it and opens its page, with the first entry above it for [thenWrite]. */
     fun newBook(name: String, thenWrite: Boolean) =
-        dress { JournalDressing("", JournalLooks.start("", books.map { it.look }), name, thenWrite) }
+        dress { JournalDressing("", JournalLooks.start("", books.map { it.look }), name, thenWrite).also { saved[NEW_BOOK] = it.keep() } }
 
     /** Waits for the changes of the page that closed last, so the next one starts from them. */
     private fun dress(open: () -> JournalDressing?) {
@@ -123,7 +127,10 @@ internal class JournalViewModel(application: Application) : AndroidViewModel(app
     /** Stores the page as it is now, after everything the reader changed before. A failed change is tried again with it. */
     fun storeDressing() {
         val session = dressing ?: return
-        if (session.unmade) return
+        if (session.unmade) {
+            saved[NEW_BOOK] = session.keep()
+            return
+        }
         val look = session.look
         val name = session.name
         saving.launch {
@@ -144,6 +151,7 @@ internal class JournalViewModel(application: Application) : AndroidViewModel(app
     fun leaveDressing() {
         storeDressing()
         dressing = null
+        saved[NEW_BOOK] = null
     }
 
     /** Done makes a new book. For every other book it only closes the page. */
@@ -159,6 +167,7 @@ internal class JournalViewModel(application: Application) : AndroidViewModel(app
                 if (dressing !== session || !session.unmade) return@withLock
                 try {
                     session.make(app.database)
+                    saved[NEW_BOOK] = null
                     show(app.database.observeJournalBooks().first())
                     navigate(JournalLocation(session.sectionId, open = true))
                     // The cross came while the book was made, so the reader does not want to write now.
@@ -456,5 +465,9 @@ internal class JournalViewModel(application: Application) : AndroidViewModel(app
     override fun onCleared() {
         if (editor?.dirty == true) flush()
         storeDressing()
+    }
+
+    private companion object {
+        const val NEW_BOOK = "new_journal_book"
     }
 }

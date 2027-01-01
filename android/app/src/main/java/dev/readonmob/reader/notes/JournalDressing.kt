@@ -37,6 +37,9 @@ internal class JournalDressing(
     /** A new book on the page, before Done. */
     val unmade get() = sectionId.isEmpty()
 
+    /** What Android keeps of a new book while the app is away. Until Done it exists nowhere else. */
+    fun keep() = arrayListOf(name, storedLook.cloth, look.cloth, thenWrite.toString())
+
     /** Makes the new book with the look and the name that the page shows. */
     suspend fun make(database: ReaderDatabase) {
         val shown = look
@@ -63,6 +66,11 @@ internal class JournalDressing(
         }
         storedLook = look
         storedName = name
+    }
+
+    companion object {
+        /** The new book from [keep]. */
+        fun from(kept: List<String>) = JournalDressing("", JournalLook("", kept[1]), kept[0], kept[3].toBoolean()).apply { look = look.copy(cloth = kept[2]) }
     }
 }
 
