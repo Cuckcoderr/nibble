@@ -17,8 +17,8 @@ android {
         applicationId = "dev.readonmob.reader"
         minSdk = 24
         targetSdk = 37
-        versionCode = 12
-        versionName = "1.4.0"
+        versionCode = 13
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
