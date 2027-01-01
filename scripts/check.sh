@@ -22,6 +22,7 @@ if [[ $1 == --gradle ]]; then # Inside a build turn: the Gradle tasks
 fi
 if [[ $1 == smoke ]]; then
     [[ $# == 1 ]] || { echo "usage: scripts/check.sh smoke"; exit 2; }
+    python -B scripts/checks/test_reader_smoke.py || exit 1
     scripts/build.sh journeys smoke || exit 1
     exec scripts/turn.sh emulator bash scripts/check.sh --smoke
 fi
